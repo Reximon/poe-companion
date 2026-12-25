@@ -2,7 +2,7 @@
 # Vigila origin/master y reconstruye el contenedor de la web cuando hay commits nuevos.
 set -uo pipefail
 
-cd "$(dirname "${BASH_SOURCE[0]}")/.." || exit 1
+cd "${DEPLOY_REPO:-$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)}" || exit 1
 
 BRANCH="${DEPLOY_BRANCH:-master}"
 INTERVAL="${DEPLOY_POLL_INTERVAL:-10}"

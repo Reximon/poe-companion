@@ -2,9 +2,12 @@ name: poe-deployer
 
 services:
   deployer:
+    container_name: poe-deployer
     build: .
     restart: unless-stopped
+    working_dir: /repo
     environment:
+      DEPLOY_REPO: /repo
       DEPLOY_POLL_INTERVAL: '5'
     volumes:
       - /var/run/docker.sock:/var/run/docker.sock
