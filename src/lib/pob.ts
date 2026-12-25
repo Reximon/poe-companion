@@ -3,7 +3,7 @@ import pobBeastsJson from '../data/pobBeasts.json';
 import pobIdolRunesJson from '../data/pobIdolRunes.json';
 import skillsJson from '../data/spiritSkills.json';
 import { fmtSpirit, maxSpirit, totals, uid } from './spirit';
-import type { Beast, BeastRow, BudgetRow, BuildState, SkillRow, SpiritSkill, SpiritSources } from './types';
+import type { Beast, BeastRow, BudgetRow, BuildState, GearItem, SkillRow, SpiritSkill, SpiritSources } from './types';
 
 const BEASTS = beastsJson as Beast[];
 const SKILLS = skillsJson as SpiritSkill[];
@@ -235,6 +235,7 @@ type RawModLine = { text: string; bonded: boolean };
 type ItemSpec = {
   rarity: string;
   label: string;
+  base: string;
   spiritHeader: number | null;
   localSpirit: boolean;
   runes: string[];
@@ -268,6 +269,7 @@ function parseItem(raw: string): ItemSpec {
 
   let rarity = '';
   let label = '';
+  let base = '';
   let spiritHeader: number | null = null;
   const runes: string[] = [];
   let corrupted = false;
@@ -290,6 +292,10 @@ function parseItem(raw: string): ItemSpec {
     }
     if (li === 1) {
       label = line;
+      continue;
+    }
+    if (li === 2 && (rarity === 'RARE' || rarity === 'UNIQUE') && !line.includes(':')) {
+      base = line;
       continue;
     }
     if (line.startsWith('Spirit:')) {
@@ -481,6 +487,7 @@ function parseItem(raw: string): ItemSpec {
   return {
     rarity,
     label: label || rarity || 'objeto',
+    base: base || label || rarity || 'objeto',
     spiritHeader,
     localSpirit: spiritHeader != null,
     runes,
@@ -698,6 +705,16 @@ export async function importPob(raw: string): Promise<PobImportResult> {
   }
   const ring3Allowed = has(NODE_RING_3) || equippedRaw.some((e) => e.item.ringSlotLine);
   const equipped = equippedRaw.filter((e) => e.slot !== 'Ring 3' || ring3Allowed);
+  const equipment: GearItem[] = equipped.map((e) => ({
+    slot: e.canon,
+    name: e.item.label,
+    base: e.item.base,
+    rarity: e.item.rarity,
+    spirit: e.item.spiritHeader,
+    runes: e.item.runes.filter((r) => r !== 'None'),
+    corrupted: e.item.corrupted,
+    mods: e.item.mods.map((m) => (m.bonded ? `Bonded: ${m.text}` : m.text)),
+  }));
 
   const idolsInEquipment = equipped.reduce((acc, e) => acc + e.item.runes.filter((r) => IDOL_RUNES.has(r)).length, 0);
   const corruptedItems = equipped.filter((e) => e.item.corrupted).length;
@@ -1035,7 +1052,7 @@ export async function importPob(raw: string): Promise<PobImportResult> {
     }
   }
 
-  const state: BuildState = { sources, efficiency, yriel, sylvan, rows };
+  const state: BuildState = { sources, efficiency, yriel, sylvan, rows, equipment };
   const reservedCalc = totals(state).reserved;
   const reservedPob = spiritPob != null ? (unreservedPob != null ? spiritPob - unreservedPob : 0) : null;
   if (reservedPob != null) {

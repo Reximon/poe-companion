@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import SpiritPanel from './components/SpiritPanel';
+import GearPanel from './components/GearPanel';
 import BeastsPanel from './components/BeastsPanel';
 import { loadState, saveState } from './lib/storage';
 import type { BuildState } from './lib/types';
@@ -28,7 +29,10 @@ export default function App() {
         </div>
       </header>
       <main className="layout">
-        <SpiritPanel state={state} setState={setState} />
+        <div className="col-left">
+          <SpiritPanel state={state} setState={setState} />
+          <GearPanel equipment={state.equipment} />
+        </div>
         <BeastsPanel state={state} setState={setState} />
       </main>
     </div>

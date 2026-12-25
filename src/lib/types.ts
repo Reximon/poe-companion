@@ -71,10 +71,22 @@ export type SpiritSources = {
   inc: number;
 };
 
+export type GearItem = {
+  slot: string;
+  name: string;
+  base: string;
+  rarity: string;
+  spirit: number | null;
+  runes: string[];
+  corrupted: boolean;
+  mods: string[];
+};
+
 export type BuildState = {
   sources: SpiritSources;
   efficiency: Efficiency;
   yriel: boolean;
   sylvan: boolean;
   rows: BudgetRow[];
+  equipment: GearItem[];
 };

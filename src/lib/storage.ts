@@ -1,4 +1,4 @@
-import type { BuildState, BudgetRow, SkillCat } from './types';
+import type { BuildState, BudgetRow, GearItem, SkillCat } from './types';
 import { uid } from './spirit';
 
 const KEY = 'spirit-zoo-build-v1';
@@ -10,6 +10,7 @@ export function defaultState(): BuildState {
     yriel: false,
     sylvan: false,
     rows: [],
+    equipment: [],
   };
 }
 
@@ -26,6 +27,7 @@ export function exampleState(): BuildState {
     yriel: false,
     sylvan: true,
     rows,
+    equipment: [],
   };
 }
 
@@ -64,6 +66,28 @@ function sanitizeRow(raw: unknown): BudgetRow | null {
   return null;
 }
 
+const GEAR_RARITIES = ['NORMAL', 'MAGIC', 'RARE', 'UNIQUE', 'RELIC'];
+
+function sanitizeGear(raw: unknown): GearItem | null {
+  if (!raw || typeof raw !== 'object') return null;
+  const g = raw as Record<string, unknown>;
+  const slot = typeof g.slot === 'string' ? g.slot : '';
+  const name = typeof g.name === 'string' ? g.name : '';
+  if (!slot || !name) return null;
+  const rarity = typeof g.rarity === 'string' ? g.rarity.toUpperCase() : '';
+  const strList = (v: unknown): string[] => (Array.isArray(v) ? v.filter((x): x is string => typeof x === 'string') : []);
+  return {
+    slot,
+    name,
+    base: typeof g.base === 'string' ? g.base : '',
+    rarity: GEAR_RARITIES.includes(rarity) ? rarity : 'NORMAL',
+    spirit: typeof g.spirit === 'number' && Number.isFinite(g.spirit) ? g.spirit : null,
+    runes: strList(g.runes),
+    corrupted: bool(g.corrupted),
+    mods: strList(g.mods),
+  };
+}
+
 export function loadState(): BuildState {
   const def = defaultState();
   try {
@@ -74,6 +98,7 @@ export function loadState(): BuildState {
     const src = (data.sources ?? {}) as Record<string, unknown>;
     const eff = (data.efficiency ?? {}) as Record<string, unknown>;
     const rows = Array.isArray(data.rows) ? data.rows.map(sanitizeRow).filter((r): r is BudgetRow => r !== null) : [];
+    const equipment = Array.isArray(data.equipment) ? data.equipment.map(sanitizeGear).filter((g): g is GearItem => g !== null) : [];
     if (!Array.isArray(data.rows)) return def;
     return {
       sources: {
@@ -94,6 +119,7 @@ export function loadState(): BuildState {
       yriel: bool(data.yriel),
       sylvan: bool(data.sylvan),
       rows,
+      equipment,
     };
   } catch {
     return def;
