@@ -1,0 +1,15 @@
+name: poe-deployer
+
+services:
+  deployer:
+    build: .
+    restart: unless-stopped
+    environment:
+      DEPLOY_POLL_INTERVAL: '5'
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+      - ..:/repo
+    command:
+      - bash
+      - -c
+      - cp /repo/scripts/deploy-watch.sh /tmp/deploy-watch.sh && exec bash /tmp/deploy-watch.sh

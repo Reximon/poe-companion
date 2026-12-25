@@ -1,3 +1,5 @@
+name: poe-companion
+
 services:
   web:
     build: .
