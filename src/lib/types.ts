@@ -8,6 +8,20 @@ export type Beast = {
 
 export type SkillCat = 'companion' | 'herald' | 'meta' | 'minion' | 'buff';
 
+export type SpawnZone = {
+  area: string;
+  act?: number | null;
+  level: number | null;
+  floor?: number;
+  boss?: boolean;
+};
+
+export type BeastSpawn = {
+  campaign?: SpawnZone[];
+  maps?: SpawnZone[];
+  genericMaps?: boolean;
+};
+
 export type SpiritSkill = {
   slug: string;
   name: string;

@@ -5,7 +5,7 @@ Planificador de Spirit y evaluador de bestias domesticables (Tame Beast) para Pa
 ## Qué hace
 
 - **Calculadora de Spirit**: pool máximo (campaña, pecho, amuleto, cetro, otros), reserva de cada bestia (`% del Spirit máximo`) y de skills, eficiencia de reserva (Idolatría, Easy Going, Trusted Kinship, incrementos a companions y a otras skills), límite de companions (1 por defecto; 2 con Trusted Kinship o Yriel's Fostering; ilimitado con Sylvan's Effigy) y estado de presupuesto (restante o te pasas por).
-- **Evaluador de bestias**: 262 bestias con Damage% y Life% (poe2db 1.0), ratio de stats por cada 1% de Spirit, coste real con tu build, mods que conserva el monstruo (hasta 4) y veredicto combinado sobre 10. Filtro por las bestias recomendadas por la guía Companion Spirit Walker de Maxroll.
+- **Evaluador de bestias**: 262 bestias con Damage% y Life% (poe2db 1.0), ratio de stats por cada 1% de Spirit, coste real con tu build, mods que conserva el monstruo (hasta 4) y veredicto combinado sobre 10. Filtro por las bestias recomendadas por la guía Companion Spirit Walker de Maxroll. Cada bestia muestra **dónde aparece** (zona de campaña con acto y nivel, pisos de prueba, mapas y jefes); la búsqueda también filtra por zona.
 - Persistencia en `localStorage`. Toda la lógica de cálculo (`src/lib/`) es TypeScript puro, reutilizable para una futura overlay con OCR.
 
 ## Desarrollo
@@ -37,5 +37,6 @@ docker compose up -d --build
 ## Datos
 
 - Stats de bestias y costes de skills: [poe2db](https://poe2db.tw/) (parche 1.0).
+- Zonas de aparición (`src/data/beastSpawns.json`): tablas de área y jefes de poe2db (actos, interludio y waystones), campo Area de cada monstruo y `spawnLocation` de Path of Building 2 (`Spectres.lua`). 175 de 262 bestias tienen zona; el resto son compañeros invocados, jefes de liga o mobs de mapa aleatorio sin zona fija.
 - Prioridades de mods y bestias de ejemplo: guía Companion Spirit Walker de Maxroll.
 - Iconos oficiales de skills y de Tame Beast en `public/icons/`.

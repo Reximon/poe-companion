@@ -1063,6 +1063,20 @@ button {
   color: #ff8b8b;
 }
 
+.br-spawn {
+  font-size: 10.5px;
+  line-height: 1.3;
+  color: var(--text-faint);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.br-spawn.none {
+  font-style: italic;
+  opacity: 0.75;
+}
+
 /* ---------- beast detail ---------- */
 
 .beast-detail {
@@ -1254,6 +1268,93 @@ button {
   border: 1px solid rgba(255, 107, 107, 0.4);
   background: rgba(255, 107, 107, 0.1);
   color: #ffb3b3;
+}
+
+.spawn-box {
+  margin-top: 10px;
+  padding-top: 9px;
+  border-top: 1px solid var(--line-soft);
+}
+
+.spawn-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.zone-group {
+  display: flex;
+  align-items: flex-start;
+  gap: 7px;
+  margin-top: 7px;
+}
+
+.zone-label {
+  flex: none;
+  width: 66px;
+  padding-top: 4px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-faint);
+  text-align: right;
+}
+
+.zone-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  min-width: 0;
+}
+
+.zone-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 23px;
+  padding: 2px 7px;
+  border: 1px solid var(--line-soft);
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.035);
+  font-size: 11.5px;
+  line-height: 1.2;
+  color: var(--text);
+}
+
+.zone-chip b {
+  font-weight: 600;
+}
+
+.zone-chip i {
+  font-style: normal;
+  font-size: 10.5px;
+  color: var(--text-faint);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.zone-chip em {
+  padding: 0 5px;
+  border: 1px solid rgba(216, 181, 108, 0.55);
+  border-radius: 4px;
+  background: rgba(216, 181, 108, 0.14);
+  color: var(--gold-bright);
+  font-size: 9.5px;
+  font-style: normal;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  line-height: 1.45;
+}
+
+.zone-chip.map {
+  border-color: rgba(111, 227, 242, 0.2);
+}
+
+.zone-chip.generic {
+  border-style: dashed;
+  color: var(--text-dim);
 }
 
 .quality {
@@ -1691,6 +1792,15 @@ button {
     gap: 3px;
   }
   .mod-group-label {
+    width: auto;
+    padding-top: 0;
+    text-align: left;
+  }
+  .zone-group {
+    flex-direction: column;
+    gap: 3px;
+  }
+  .zone-label {
     width: auto;
     padding-top: 0;
     text-align: left;

@@ -1,6 +1,7 @@
 import { useMemo, useRef, useState } from 'react';
 import type { Dispatch, SetStateAction } from 'react';
 import beastsJson from '../data/beasts.json';
+import beastSpawnsJson from '../data/beastSpawns.json';
 import {
   BEAST_MODS,
   GUIDE_PICKS,
@@ -15,9 +16,10 @@ import {
 } from '../lib/scoring';
 import type { ModGroup } from '../lib/scoring';
 import { fmtSpirit, reserve, totals, uid } from '../lib/spirit';
-import type { Beast, BeastRow, BuildState } from '../lib/types';
+import type { Beast, BeastRow, BeastSpawn, BuildState, SpawnZone } from '../lib/types';
 
 const BEASTS = beastsJson as Beast[];
+const SPAWNS = beastSpawnsJson as Record<string, BeastSpawn>;
 const GROUPS: ModGroup[] = ['aura', 'offense', 'defense'];
 const CORE_MIN_WEIGHT = 2;
 const DEFAULT_SLUG = BEASTS.some((b) => b.slug === 'Mighty_Silverfist') ? 'Mighty_Silverfist' : BEASTS[0].slug;
@@ -25,6 +27,63 @@ const BEAST_ICON = '/icons/Tame_Beast.webp';
 
 const CORE_MODS = BEAST_MODS.filter((m) => m.weight >= CORE_MIN_WEIGHT);
 const EXTRA_MODS = BEAST_MODS.filter((m) => m.weight < CORE_MIN_WEIGHT);
+
+const actLabel = (act: number | null | undefined) => (act == null ? '' : act === 6 ? 'Interludio' : `Acto ${act}`);
+
+type ZoneView = { area: string; meta: string; boss: boolean };
+
+function groupZones(zones: SpawnZone[], kind: 'campaign' | 'map'): ZoneView[] {
+  const rows: { area: string; act: number | null; level: number | null; floors: number[]; boss: boolean }[] = [];
+  for (const z of zones) {
+    let row = rows.find((r) => r.area === z.area);
+    if (!row) {
+      row = { area: z.area, act: z.act ?? null, level: z.level, floors: [], boss: false };
+      rows.push(row);
+    }
+    if (z.floor != null && !row.floors.includes(z.floor)) row.floors.push(z.floor);
+    if (z.boss) row.boss = true;
+  }
+  return rows.map((r) => {
+    r.floors.sort((a, b) => a - b);
+    const meta = [
+      kind === 'campaign' ? actLabel(r.act) : '',
+      r.level != null ? `nv ${r.level}` : '',
+      r.floors.length === 1 ? `piso ${r.floors[0]}` : r.floors.length > 1 ? `pisos ${r.floors.join(', ')}` : '',
+    ]
+      .filter(Boolean)
+      .join(' · ');
+    return { area: r.area, meta, boss: r.boss };
+  });
+}
+
+function zoneSummary(spawn: BeastSpawn | undefined): { text: string; none: boolean } {
+  const camp = spawn?.campaign?.[0];
+  if (camp) {
+    const extra = (spawn!.campaign!.length - 1) + (spawn!.maps?.length ?? 0);
+    const act = actLabel(camp.act);
+    return {
+      text: `${act ? `${act} · ` : ''}${camp.area}${camp.boss ? ' · jefe' : ''}${extra > 0 ? ` +${extra}` : ''}`,
+      none: false,
+    };
+  }
+  const map = spawn?.maps?.[0];
+  if (map) {
+    const extra = spawn!.maps!.length - 1;
+    return { text: `Mapa · ${map.area}${map.boss ? ' · jefe' : ''}${extra > 0 ? ` +${extra}` : ''}`, none: false };
+  }
+  if (spawn?.genericMaps) return { text: 'En mapas aleatorios', none: false };
+  return { text: 'Sin zona fija', none: true };
+}
+
+const ZONE_SEARCH = new Map<string, string>(
+  Object.entries(SPAWNS).map(([slug, sp]) => [
+    slug,
+    [...(sp.campaign ?? []), ...(sp.maps ?? [])]
+      .map((z) => z.area)
+      .join(' ')
+      .toLowerCase(),
+  ]),
+);
 
 type SortKey = 'value' | 'cost' | 'dmg' | 'life' | 'name';
 const SORTS: { key: SortKey; label: string; title: string }[] = [
@@ -63,7 +122,9 @@ export default function BeastsPanel({ state, setState }: Props) {
   const list = useMemo(() => {
     const q = query.trim().toLowerCase();
     const filtered = BEASTS.filter(
-      (b) => (!q || b.name.toLowerCase().includes(q)) && (!onlyGuide || b.slug in GUIDE_PICKS),
+      (b) =>
+        (!q || b.name.toLowerCase().includes(q) || (ZONE_SEARCH.get(b.slug)?.includes(q) ?? false)) &&
+        (!onlyGuide || b.slug in GUIDE_PICKS),
     );
     return [...filtered].sort(COMPARE[sort]);
   }, [query, sort, onlyGuide]);
@@ -77,6 +138,10 @@ export default function BeastsPanel({ state, setState }: Props) {
   const fits = cost.effective <= remaining + 0.049;
   const guideNote = GUIDE_PICKS[beast.slug];
   const visibleMods = showAllMods ? [...CORE_MODS, ...EXTRA_MODS] : CORE_MODS;
+  const spawn = SPAWNS[beast.slug];
+  const campZones = groupZones(spawn?.campaign ?? [], 'campaign');
+  const mapZones = groupZones(spawn?.maps ?? [], 'map');
+  const hasZones = campZones.length > 0 || mapZones.length > 0 || !!spawn?.genericMaps;
   const effNotes: string[] = [];
   if (cost.inc > 0) effNotes.push(`+${cost.inc}% eficiencia`);
   if (eff.trustedKinship) effNotes.push('Trusted Kinship ÷1.3');
@@ -116,10 +181,10 @@ export default function BeastsPanel({ state, setState }: Props) {
             <input
               className="search"
               type="search"
-              placeholder="Buscar bestia…"
+              placeholder="Buscar bestia o zona…"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
-              aria-label="Buscar bestia"
+              aria-label="Buscar bestia o zona"
             />
             <select
               value={sort}
@@ -155,6 +220,7 @@ export default function BeastsPanel({ state, setState }: Props) {
               const pinned = b.slug in GUIDE_PICKS;
               const inB = state.rows.some((r) => r.kind === 'beast' && r.slug === b.slug);
               const tier = verdictTier(st.score, 5);
+              const zs = zoneSummary(SPAWNS[b.slug]);
               return (
                 <button
                   key={b.slug}
@@ -199,6 +265,7 @@ export default function BeastsPanel({ state, setState }: Props) {
                       {st.ratio.toFixed(1)}
                     </span>
                   </span>
+                  <span className={'br-spawn' + (zs.none ? ' none' : '')}>{zs.text}</span>
                 </button>
               );
             })}
@@ -263,6 +330,51 @@ export default function BeastsPanel({ state, setState }: Props) {
             <button type="button" className="btn-primary" disabled={inBuild} onClick={() => addBeast(beast)}>
               {inBuild ? 'Añadida' : 'Añadir al build'}
             </button>
+          </div>
+
+          <div className="spawn-box" aria-label="Dónde aparece">
+            <div className="spawn-head">
+              <span className="mods-title">Dónde aparece</span>
+            </div>
+            {campZones.length > 0 && (
+              <div className="zone-group">
+                <span className="zone-label">Campaña</span>
+                <div className="zone-chips">
+                  {campZones.map((z) => (
+                    <span key={z.area} className={'zone-chip' + (z.boss ? ' boss' : '')} title={z.boss ? 'Jefe de la zona' : undefined}>
+                      <b>{z.area}</b>
+                      {z.meta && <i>{z.meta}</i>}
+                      {z.boss && <em>Jefe</em>}
+                    </span>
+                  ))}
+                </div>
+              </div>
+            )}
+            {(mapZones.length > 0 || spawn?.genericMaps) && (
+              <div className="zone-group">
+                <span className="zone-label">Mapas</span>
+                <div className="zone-chips">
+                  {mapZones.map((z) => (
+                    <span key={z.area} className={'zone-chip map' + (z.boss ? ' boss' : '')} title={z.boss ? 'Jefe de mapa' : undefined}>
+                      <b>{z.area}</b>
+                      {z.meta && <i>{z.meta}</i>}
+                      {z.boss && <em>Jefe</em>}
+                    </span>
+                  ))}
+                  {spawn?.genericMaps && (
+                    <span className="zone-chip generic" title="PoB2 la lista como «Found in Maps»: puede aparecer en cualquier mapa">
+                      <b>En mapas aleatorios</b>
+                    </span>
+                  )}
+                </div>
+              </div>
+            )}
+            {!hasZones && (
+              <p className="hint">
+                Sin zona fija en los datos: suele ser un compañero que se invoca con una skill, un jefe de liga o un mob de mapa
+                aleatorio.
+              </p>
+            )}
           </div>
 
           <div className="quality">
@@ -346,7 +458,9 @@ export default function BeastsPanel({ state, setState }: Props) {
       <p className="foot-note">
         Stats: Damage% y Life% del monstruo según poe2db (1.0) · reserva: % de tu Spirit máximo · pesos de mods: guía Companion Spirit
         Walker de Maxroll (Haste &gt; Physical Damage &gt; Energy Shield &gt; Heals Allies &gt; Hinder; extras: shocks, breaks armour, stuns,
-        chaos/lightning, crits). Los mods son los que un monstruo raro puede conservar al domesticarlo con Tame Beast.
+        chaos/lightning, crits). Los mods son los que un monstruo raro puede conservar al domesticarlo con Tame Beast. Zonas: tablas de
+        área y jefes de poe2db, campo Area de cada monstruo y spawnLocation de PoB2 (Spectres.lua); «sin zona fija» = compañeros
+        invocados o mobs de liga/mapa aleatorio.
       </p>
     </section>
   );
