@@ -1,0 +1,41 @@
+# Spirit Zoo · PoE 2
+
+Planificador de Spirit y evaluador de bestias domesticables (Tame Beast) para Path of Exile 2 1.0, pensado para builds de zoo companion (Huntress Spirit Walker).
+
+## Qué hace
+
+- **Calculadora de Spirit**: pool máximo (campaña, pecho, amuleto, cetro, otros), reserva de cada bestia (`% del Spirit máximo`) y de skills, eficiencia de reserva (Idolatría, Easy Going, Trusted Kinship, incrementos a companions y a otras skills), límite de companions (1 por defecto; 2 con Trusted Kinship o Yriel's Fostering; ilimitado con Sylvan's Effigy) y estado de presupuesto (restante o te pasas por).
+- **Evaluador de bestias**: 262 bestias con Damage% y Life% (poe2db 1.0), ratio de stats por cada 1% de Spirit, coste real con tu build, mods que conserva el monstruo (hasta 4) y veredicto combinado sobre 10. Filtro por las bestias recomendadas por la guía Companion Spirit Walker de Maxroll.
+- Persistencia en `localStorage`. Toda la lógica de cálculo (`src/lib/`) es TypeScript puro, reutilizable para una futura overlay con OCR.
+
+## Desarrollo
+
+```bash
+npm install
+npm run dev        # http://127.0.0.1:5173
+npm run typecheck
+npm run build      # dist/
+npm run preview
+```
+
+## Docker
+
+```bash
+docker compose up --build -d   # http://localhost:8086
+```
+
+La imagen es multi-stage: `node:24-alpine` compila y `nginx:1.29-alpine` sirve `dist/` con fallback de SPA.
+
+## Despliegue en el homelab
+
+Carpeta `~/poe-companion` en el homelab (192.168.1.138), puerto `8086`, expuesto como <https://poe.reximon.lab> mediante Nginx Proxy Manager con certificado autofirmado y registro DNS local en Pi-hole.
+
+```bash
+docker compose up -d --build
+```
+
+## Datos
+
+- Stats de bestias y costes de skills: [poe2db](https://poe2db.tw/) (parche 1.0).
+- Prioridades de mods y bestias de ejemplo: guía Companion Spirit Walker de Maxroll.
+- Iconos oficiales de skills y de Tame Beast en `public/icons/`.
