@@ -259,6 +259,34 @@ button {
   filter: grayscale(0.4);
 }
 
+.pob-cta {
+  gap: 6px;
+  height: 30px;
+  padding: 0 13px;
+  box-shadow:
+    0 0 0 1px rgba(246, 226, 174, 0.18),
+    0 0 14px rgba(216, 181, 108, 0.32);
+}
+
+.pob-cta:hover:not(:disabled) {
+  box-shadow:
+    0 0 0 1px rgba(246, 226, 174, 0.38),
+    0 0 18px rgba(216, 181, 108, 0.5);
+}
+
+.pob-cta.on {
+  background: linear-gradient(180deg, #fbe7b7, #d2a24c);
+  box-shadow:
+    0 0 0 1px #f6e2ae,
+    0 0 0 3px rgba(216, 181, 108, 0.25);
+}
+
+.pob-cta-icon {
+  width: 14px;
+  height: 14px;
+  flex: none;
+}
+
 /* ---------- spirit stats ---------- */
 
 .stats3 {

@@ -137,11 +137,21 @@ export default function SpiritPanel({ state, setState }: Props) {
         <div className="panel-actions">
           <button
             type="button"
-            className={'btn-ghost' + (pobOpen ? ' on' : '')}
+            className={'btn-primary pob-cta' + (pobOpen ? ' on' : '')}
             aria-expanded={pobOpen}
             onClick={() => setPobOpen((v) => !v)}
-            title="Importa tu build de Path of Building 2: rellena fuentes de Spirit, eficiencias y reservas"
+            title="Importa tu build de Path of Building 2: rellena el Spirit máximo, eficiencias, reservas y tu equipo"
           >
+            <svg className="pob-cta-icon" viewBox="0 0 16 16" aria-hidden="true">
+              <path
+                d="M8 2.5v7.5m0 0L4.8 6.8M8 10l3.2-3.2M2.5 13.5h11"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.7"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
+            </svg>
             Importar PoB
           </button>
           <button type="button" className="btn-ghost" onClick={loadExample} title="Carga un zoo de ejemplo: 3 bestias, 160 de Spirit, Idolatría y Easy Going">
