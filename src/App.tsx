@@ -30,8 +30,8 @@ export default function App() {
       </header>
       <main className="layout">
         <div className="col-left">
-          <SpiritPanel state={state} setState={setState} />
           <GearPanel equipment={state.equipment} />
+          <SpiritPanel state={state} setState={setState} />
         </div>
         <BeastsPanel state={state} setState={setState} />
       </main>
