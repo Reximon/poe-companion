@@ -1,0 +1,2692 @@
+{
+ "Bloodthief_Wasp": {
+  "campaign": [
+   {
+    "area": "Sandswept Marsh",
+    "act": 3,
+    "level": 33
+   }
+  ],
+  "genericMaps": true
+ },
+ "Crag_Leaper": {
+  "campaign": [
+   {
+    "area": "Vastiri Outskirts",
+    "act": 2,
+    "level": 16
+   }
+  ],
+  "genericMaps": true
+ },
+ "Chyme_Skitterer": {
+  "campaign": [
+   {
+    "area": "The Matlan Waterways",
+    "act": 3,
+    "level": 39
+   },
+   {
+    "area": "The Drowned City",
+    "act": 3,
+    "level": 40
+   }
+  ],
+  "genericMaps": true
+ },
+ "Coconut_Crab": {
+  "campaign": [
+   {
+    "area": "Shoreline Hideout",
+    "act": 4,
+    "level": 46
+   },
+   {
+    "area": "Whakapanu Island",
+    "act": 4,
+    "level": 46
+   }
+  ]
+ },
+ "Feral_Primate": {
+  "campaign": [
+   {
+    "area": "Jungle Ruins",
+    "act": 3,
+    "level": 34
+   },
+   {
+    "area": "The Matlan Waterways",
+    "act": 3,
+    "level": 39
+   }
+  ],
+  "genericMaps": true
+ },
+ "Rootmaw_Bulb": {
+  "campaign": [
+   {
+    "area": "Gardens of Cecilia",
+    "act": 5,
+    "level": 57
+   }
+  ]
+ },
+ "Rotting_Crow": {
+  "campaign": [
+   {
+    "area": "Ogham Farmlands",
+    "act": 1,
+    "level": 12
+   }
+  ],
+  "genericMaps": true
+ },
+ "Bramble_Ape": {
+  "campaign": [
+   {
+    "area": "Hunting Grounds",
+    "act": 1,
+    "level": 10
+   }
+  ],
+  "maps": [
+   {
+    "area": "Untainted Paradise",
+    "level": 65
+   }
+  ],
+  "genericMaps": true
+ },
+ "Carrion_Gull": {
+  "campaign": [
+   {
+    "area": "Shrike Island",
+    "act": 4,
+    "level": 46
+   }
+  ]
+ },
+ "Kreth_Parasite": {
+  "campaign": [
+   {
+    "area": "Isle of Decay",
+    "act": 4,
+    "level": 53
+   }
+  ]
+ },
+ "Plague_Swarm": {
+  "campaign": [
+   {
+    "area": "Mawdun Quarry",
+    "act": 2,
+    "level": 17
+   },
+   {
+    "area": "The Dreadnought's Wake",
+    "act": 2,
+    "level": 30
+   },
+   {
+    "area": "Dreadnought",
+    "act": 2,
+    "level": 31
+   }
+  ],
+  "genericMaps": true
+ },
+ "Swarming_Wasp": {
+  "campaign": [
+   {
+    "area": "Arastas",
+    "act": 4,
+    "level": 52
+   }
+  ],
+  "maps": [
+   {
+    "area": "Mournful Cliffside",
+    "level": 65
+   },
+   {
+    "area": "Trenches",
+    "level": 65
+   }
+  ],
+  "genericMaps": true
+ },
+ "Venomous_Crab": {
+  "campaign": [
+   {
+    "area": "Hunting Grounds",
+    "act": 1,
+    "level": 10
+   }
+  ],
+  "maps": [
+   {
+    "area": "Sandspit",
+    "level": 65
+   }
+  ],
+  "genericMaps": true
+ },
+ "Armoured_Parasite": {
+  "campaign": [
+   {
+    "area": "Isle of Decay",
+    "act": 4,
+    "level": 53
+   }
+  ]
+ },
+ "Scorpion_Monkey": {
+  "campaign": [
+   {
+    "area": "The Venom Crypts",
+    "act": 3,
+    "level": 35
+   },
+   {
+    "area": "Menacing Ritual Site",
+    "act": 3,
+    "level": 40
+   },
+   {
+    "area": "Foreboding Village",
+    "act": 3,
+    "level": 44
+   },
+   {
+    "area": "Whakapanu Island",
+    "act": 4,
+    "level": 46
+   }
+  ],
+  "maps": [
+   {
+    "area": "Commune of the Lost",
+    "level": 65
+   },
+   {
+    "area": "Ominous Altar",
+    "level": 65
+   },
+   {
+    "area": "Overgrown",
+    "level": 65
+   },
+   {
+    "area": "Riverside",
+    "level": 65
+   },
+   {
+    "area": "Rupture",
+    "level": 65
+   },
+   {
+    "area": "Sprawling Jungle",
+    "level": 65
+   }
+  ],
+  "genericMaps": true
+ },
+ "Vilespit_Gull": {
+  "campaign": [
+   {
+    "area": "Shrike Island",
+    "act": 4,
+    "level": 46
+   },
+   {
+    "area": "Kinfolk Bestiary",
+    "act": 4,
+    "level": 47
+   }
+  ],
+  "maps": [
+   {
+    "area": "Secluded Temple",
+    "level": 65
+   }
+  ],
+  "genericMaps": true
+ },
+ "Winged_Fiend": {
+  "campaign": [
+   {
+    "area": "The Spires of Deshar",
+    "act": 2,
+    "level": 30
+   }
+  ],
+  "maps": [
+   {
+    "area": "Alpine Ridge",
+    "level": 65
+   }
+  ],
+  "genericMaps": true
+ },
+ "Porcupine_Crab": {
+  "campaign": [
+   {
+    "area": "The Riverbank",
+    "act": 1,
+    "level": 1
+   }
+  ],
+  "genericMaps": true
+ },
+ "Quill_Crab": {
+  "campaign": [
+   {
+    "area": "Shoreline Hideout",
+    "act": 4,
+    "level": 46
+   },
+   {
+    "area": "Whakapanu Island",
+    "act": 4,
+    "level": 46
+   }
+  ],
+  "maps": [
+   {
+    "area": "Ice Cave",
+    "level": 65
+   },
+   {
+    "area": "Untainted Paradise",
+    "level": 65
+   }
+  ],
+  "genericMaps": true
+ },
+ "Adorned_Beetle": {
+  "campaign": [
+   {
+    "area": "The Lost City",
+    "act": 2,
+    "level": 22
+   },
+   {
+    "area": "Trial of the Sekhemas",
+    "act": 2,
+    "level": 22
+   },
+   {
+    "area": "Trial of the Sekhemas",
+    "act": 2,
+    "level": 22,
+    "floor": 2
+   },
+   {
+    "area": "Trial of the Sekhemas",
+    "act": 2,
+    "level": 22,
+    "floor": 3
+   }
+  ],
+  "maps": [
+   {
+    "area": "Spring",
+    "level": 65
+   }
+  ],
+  "genericMaps": true
+ },
+ "Parasitic_Cacti": {
+  "campaign": [
+   {
+    "area": "Gardens of Cecilia",
+    "act": 5,
+    "level": 57
+   }
+  ]
+ },
+ "Tarnished_Beetle": {
+  "campaign": [
+   {
+    "area": "Keth",
+    "act": 2,
+    "level": 21
+   },
+   {
+    "area": "The Lost City",
+    "act": 2,
+    "level": 22
+   },
+   {
+    "area": "Serpent Clan Stronghold",
+    "act": 2,
+    "level": 24
+   }
+  ],
+  "genericMaps": true
+ },
+ "Venomous_Crab_Matriarch": {
+  "campaign": [
+   {
+    "area": "Hunting Grounds",
+    "act": 1,
+    "level": 10
+   }
+  ],
+  "maps": [
+   {
+    "area": "Sandspit",
+    "level": 65
+   }
+  ],
+  "genericMaps": true
+ },
+ "Cinder_Spider": {
+  "campaign": [
+   {
+    "area": "Mastodon Badlands",
+    "act": 2,
+    "level": 21
+   },
+   {
+    "area": "Deshar",
+    "act": 2,
+    "level": 28
+   },
+   {
+    "area": "The Undercroft",
+    "act": 5,
+    "level": 58
+   }
+  ],
+  "genericMaps": true
+ },
+ "Maw_Demon": {
+  "campaign": [
+   {
+    "area": "The Red Vale",
+    "act": 1,
+    "level": 5
+   }
+  ]
+ },
+ "Rootmaw_Cutting": {
+  "campaign": [
+   {
+    "area": "Gardens of Cecilia",
+    "act": 5,
+    "level": 57
+   }
+  ]
+ },
+ "Soot_Weaver": {
+  "campaign": [
+   {
+    "area": "The Undercroft",
+    "act": 5,
+    "level": 58
+   }
+  ]
+ },
+ "Vault_Lurker": {
+  "campaign": [
+   {
+    "area": "Traitor's Passage",
+    "act": 2,
+    "level": 19
+   },
+   {
+    "area": "Trial of the Sekhemas",
+    "act": 2,
+    "level": 22
+   },
+   {
+    "area": "Trial of the Sekhemas",
+    "act": 2,
+    "level": 22,
+    "floor": 1
+   },
+   {
+    "area": "Skull of the Titan",
+    "act": 2,
+    "level": 28
+   }
+  ],
+  "maps": [
+   {
+    "area": "Spider Woods",
+    "level": 65
+   }
+  ],
+  "genericMaps": true
+ },
+ "Mangy_Dog": {
+  "campaign": [
+   {
+    "area": "Ogham Farmlands",
+    "act": 1,
+    "level": 12
+   },
+   {
+    "area": "Slums of Theopolis",
+    "act": 5,
+    "level": 54
+   }
+  ],
+  "maps": [
+   {
+    "area": "Riverhold",
+    "level": 65
+   }
+  ],
+  "genericMaps": true
+ },
+ "Flesh_Larva": {
+  "campaign": [
+   {
+    "area": "Mud Burrow",
+    "act": 1,
+    "level": 3
+   },
+   {
+    "area": "Abyssal Depths",
+    "act": 2,
+    "level": 22
+   },
+   {
+    "area": "Lightless Passage",
+    "act": 2,
+    "level": 22
+   }
+  ],
+  "maps": [
+   {
+    "area": "Dark Domain",
+    "level": 79
+   },
+   {
+    "area": "Lightless Void",
+    "level": 79
+   }
+  ],
+  "genericMaps": true
+ },
+ "Blood-fevered_Tuskbeast": {
+  "campaign": [
+   {
+    "area": "Raider Village",
+    "act": 4,
+    "level": 47
+   },
+   {
+    "area": "Ngakanu",
+    "act": 4,
+    "level": 53
+   }
+  ],
+  "maps": [
+   {
+    "area": "The Jade Isles",
+    "level": 65
+   }
+  ],
+  "genericMaps": true
+ },
+ "Chaw_Mongrel": {
+  "campaign": [
+   {
+    "area": "The Matlan Waterways",
+    "act": 3,
+    "level": 39
+   },
+   {
+    "area": "The Azak Bog",
+    "act": 3,
+    "level": 40
+   }
+  ],
+  "genericMaps": true
+ },
+ "Entrailhome_Shambler": {
+  "campaign": [
+   {
+    "area": "Mystic Refuge",
+    "act": 3,
+    "level": 35
+   },
+   {
+    "area": "The Venom Crypts",
+    "act": 3,
+    "level": 35
+   }
+  ],
+  "maps": [
+   {
+    "area": "Bluff",
+    "level": 65
+   }
+  ],
+  "genericMaps": true
+ },
+ "Fungal_Wolf": {
+  "campaign": [
+   {
+    "area": "The Grim Tangle",
+    "act": 1,
+    "level": 6
+   },
+   {
+    "area": "Lost Catacombs",
+    "act": 1,
+    "level": 12
+   }
+  ],
+  "genericMaps": true
+ },
+ "Hyena_Demon": {
+  "campaign": [
+   {
+    "area": "Vastiri Outskirts",
+    "act": 2,
+    "level": 16
+   },
+   {
+    "area": "The Bone Pits",
+    "act": 2,
+    "level": 22
+   }
+  ],
+  "maps": [
+   {
+    "area": "Mesa",
+    "level": 65
+   },
+   {
+    "area": "Precursor Tower",
+    "level": 65
+   },
+   {
+    "area": "Savannah",
+    "level": 65
+   },
+   {
+    "area": "Wetlands",
+    "level": 65
+   }
+  ],
+  "genericMaps": true
+ },
+ "Infested_Anglerfish": {
+  "campaign": [
+   {
+    "area": "Isle of Decay",
+    "act": 4,
+    "level": 53
+   }
+  ]
+ },
+ "Infested_Manta": {
+  "campaign": [
+   {
+    "area": "Isle of Decay",
+    "act": 4,
+    "level": 53
+   }
+  ]
+ },
+ "Infested_Turtle": {
+  "campaign": [
+   {
+    "area": "Isle of Decay",
+    "act": 4,
+    "level": 53
+   }
+  ]
+ },
+ "Mantis_Rat": {
+  "campaign": [
+   {
+    "area": "Mawdun Mine",
+    "act": 2,
+    "level": 18
+   },
+   {
+    "area": "Valley of the Titans",
+    "act": 2,
+    "level": 21
+   },
+   {
+    "area": "The Cisterns",
+    "act": 5,
+    "level": 55
+   },
+   {
+    "area": "The Undercroft",
+    "act": 5,
+    "level": 58
+   }
+  ],
+  "genericMaps": true
+ },
+ "Moray_Clan": {
+  "campaign": [
+   {
+    "area": "Isle of Decay",
+    "act": 4,
+    "level": 53
+   }
+  ]
+ },
+ "Rotten_Wolf": {
+  "campaign": [
+   {
+    "area": "Clearfell",
+    "act": 1,
+    "level": 2
+   }
+  ],
+  "genericMaps": true
+ },
+ "Serrated_Vermin": {
+  "campaign": [
+   {
+    "area": "Nexus of Nightmare",
+    "act": 6,
+    "level": 64
+   }
+  ]
+ },
+ "Snakethroat_Shambler": {
+  "campaign": [
+   {
+    "area": "Jungle Ruins",
+    "act": 3,
+    "level": 34
+   },
+   {
+    "area": "Mystic Refuge",
+    "act": 3,
+    "level": 35
+   },
+   {
+    "area": "The Venom Crypts",
+    "act": 3,
+    "level": 35
+   }
+  ],
+  "maps": [
+   {
+    "area": "Overgrown",
+    "level": 65
+   },
+   {
+    "area": "Ravine",
+    "level": 65
+   },
+   {
+    "area": "Rockpools",
+    "level": 65
+   }
+  ],
+  "genericMaps": true
+ },
+ "The_Brood_Queen": {
+  "campaign": [
+   {
+    "area": "Infested Barrens",
+    "act": 3,
+    "level": 35
+   }
+  ]
+ },
+ "Pack_Werewolf": {
+  "campaign": [
+   {
+    "area": "The Grelwood",
+    "act": 1,
+    "level": 4
+   },
+   {
+    "area": "Ogham Farmlands",
+    "act": 1,
+    "level": 12
+   }
+  ],
+  "maps": [
+   {
+    "area": "The Ezomyte Megaliths",
+    "level": 65
+   }
+  ],
+  "genericMaps": true
+ },
+ "Spore_Hound": {
+  "campaign": [
+   {
+    "area": "Blighted Crypt",
+    "act": 5,
+    "level": 58
+   }
+  ]
+ },
+ "Voracious_Werewolf": {
+  "campaign": [
+   {
+    "area": "Ogham Farmlands",
+    "act": 1,
+    "level": 12
+   },
+   {
+    "area": "Ogham Village",
+    "act": 1,
+    "level": 13
+   }
+  ]
+ },
+ "Armoured_Rhex": {
+  "campaign": [
+   {
+    "area": "Mawdun Quarry",
+    "act": 2,
+    "level": 17
+   }
+  ],
+  "genericMaps": true
+ },
+ "Manshrike": {
+  "campaign": [
+   {
+    "area": "Shrike Island",
+    "act": 4,
+    "level": 46
+   }
+  ],
+  "maps": [
+   {
+    "area": "Colony",
+    "level": 65
+   },
+   {
+    "area": "Secluded Temple",
+    "level": 65
+   }
+  ],
+  "genericMaps": true
+ },
+ "Rhex": {
+  "campaign": [
+   {
+    "area": "The Dreadnought's Wake",
+    "act": 2,
+    "level": 30
+   }
+  ],
+  "maps": [
+   {
+    "area": "Raucous Menagerie",
+    "level": 65
+   }
+  ],
+  "genericMaps": true
+ },
+ "Slitherspitter": {
+  "campaign": [
+   {
+    "area": "The Venom Crypts",
+    "act": 3,
+    "level": 35
+   }
+  ],
+  "maps": [
+   {
+    "area": "Augury",
+    "level": 65
+   },
+   {
+    "area": "Bluff",
+    "level": 65
+   }
+  ],
+  "genericMaps": true
+ },
+ "Rabid_Dog": {
+  "maps": [
+   {
+    "area": "Riverhold",
+    "level": 65
+   }
+  ],
+  "genericMaps": true
+ },
+ "Vargir%2C_the_Feral_Mutt": {
+  "campaign": [
+   {
+    "area": "Ogham Farmlands",
+    "act": 1,
+    "level": 12
+   }
+  ]
+ },
+ "Bleating_Gladiator": {
+  "campaign": [
+   {
+    "area": "The Grand Arena",
+    "act": 5,
+    "level": 56
+   }
+  ]
+ },
+ "Bleating_Smasher": {
+  "campaign": [
+   {
+    "area": "The Grand Arena",
+    "act": 5,
+    "level": 56
+   }
+  ]
+ },
+ "Brimstone_Crab": {
+  "campaign": [
+   {
+    "area": "Vastiri Outskirts",
+    "act": 2,
+    "level": 16
+   },
+   {
+    "area": "Trial of the Sekhemas",
+    "act": 2,
+    "level": 22
+   },
+   {
+    "area": "Trial of the Sekhemas",
+    "act": 2,
+    "level": 22,
+    "floor": 1
+   },
+   {
+    "area": "Trial of the Sekhemas",
+    "act": 2,
+    "level": 22,
+    "floor": 3
+   }
+  ],
+  "maps": [
+   {
+    "area": "Crimson Shores",
+    "level": 65
+   }
+  ],
+  "genericMaps": true
+ },
+ "Caustic_Crab": {
+  "campaign": [
+   {
+    "area": "Shoreline Hideout",
+    "act": 4,
+    "level": 46
+   },
+   {
+    "area": "Whakapanu Island",
+    "act": 4,
+    "level": 46
+   }
+  ],
+  "maps": [
+   {
+    "area": "Sprawling Jungle",
+    "level": 65
+   },
+   {
+    "area": "Untainted Paradise",
+    "level": 65
+   }
+  ],
+  "genericMaps": true
+ },
+ "Bleating_Butcher": {
+  "campaign": [
+   {
+    "area": "The Grand Arena",
+    "act": 5,
+    "level": 56
+   }
+  ]
+ },
+ "Bleating_Crusher": {
+  "campaign": [
+   {
+    "area": "The Grand Arena",
+    "act": 5,
+    "level": 56
+   }
+  ]
+ },
+ "Rasp_Scavenger": {
+  "campaign": [
+   {
+    "area": "Trial of the Sekhemas",
+    "act": 2,
+    "level": 22
+   },
+   {
+    "area": "Trial of the Sekhemas",
+    "act": 2,
+    "level": 22,
+    "floor": 1
+   },
+   {
+    "area": "Trial of the Sekhemas",
+    "act": 2,
+    "level": 22,
+    "floor": 3
+   },
+   {
+    "area": "Deshar",
+    "act": 2,
+    "level": 28
+   },
+   {
+    "area": "The Dreadnought's Wake",
+    "act": 2,
+    "level": 30
+   }
+  ],
+  "maps": [
+   {
+    "area": "Confluence",
+    "level": 65
+   }
+  ],
+  "genericMaps": true
+ },
+ "Fungal_Artillery": {
+  "campaign": [
+   {
+    "area": "The Grim Tangle",
+    "act": 1,
+    "level": 6
+   },
+   {
+    "area": "Lost Catacombs",
+    "act": 1,
+    "level": 12
+   }
+  ],
+  "maps": [
+   {
+    "area": "Decay",
+    "level": 65
+   },
+   {
+    "area": "Seepage",
+    "level": 65
+   }
+  ],
+  "genericMaps": true
+ },
+ "Vesper_Bat": {
+  "campaign": [
+   {
+    "area": "Trial of the Sekhemas",
+    "act": 2,
+    "level": 22
+   },
+   {
+    "area": "Trial of the Sekhemas",
+    "act": 2,
+    "level": 22,
+    "floor": 3
+   },
+   {
+    "area": "Buried Shrines",
+    "act": 2,
+    "level": 23
+   }
+  ]
+ },
+ "Plague_Nymph": {
+  "campaign": [
+   {
+    "area": "Mawdun Mine",
+    "act": 2,
+    "level": 18
+   },
+   {
+    "area": "The Dreadnought's Wake",
+    "act": 2,
+    "level": 30
+   },
+   {
+    "area": "The Cisterns",
+    "act": 5,
+    "level": 55
+   }
+  ],
+  "maps": [
+   {
+    "area": "Hive",
+    "level": 65
+   }
+  ],
+  "genericMaps": true
+ },
+ "Adelina%2C_Guardian_of_the_Pearl": {
+  "campaign": [
+   {
+    "area": "Singing Caverns",
+    "act": 4,
+    "level": 47
+   }
+  ]
+ },
+ "Bane_Sapling": {
+  "campaign": [
+   {
+    "area": "Jungle Ruins",
+    "act": 3,
+    "level": 34
+   },
+   {
+    "area": "Infested Barrens",
+    "act": 3,
+    "level": 35
+   },
+   {
+    "area": "Gardens of Cecilia",
+    "act": 5,
+    "level": 57
+   }
+  ]
+ },
+ "Brine_Maiden": {
+  "campaign": [
+   {
+    "area": "Singing Caverns",
+    "act": 4,
+    "level": 47
+   }
+  ],
+  "genericMaps": true
+ },
+ "Chameleon_Drake": {
+  "campaign": [
+   {
+    "area": "Shoreline Hideout",
+    "act": 4,
+    "level": 46
+   },
+   {
+    "area": "Whakapanu Island",
+    "act": 4,
+    "level": 46
+   }
+  ]
+ },
+ "Loyal_Jaguar": {
+  "campaign": [
+   {
+    "area": "Utzaal",
+    "act": 3,
+    "level": 43
+   }
+  ]
+ },
+ "Luminous_Spinefish": {
+  "campaign": [
+   {
+    "area": "Singing Caverns",
+    "act": 4,
+    "level": 47
+   }
+  ],
+  "genericMaps": true
+ },
+ "Nymph_Wasp": {
+  "campaign": [
+   {
+    "area": "Arastas",
+    "act": 4,
+    "level": 52
+   },
+   {
+    "area": "Enslavement Quarry",
+    "act": 5,
+    "level": 55
+   }
+  ],
+  "maps": [
+   {
+    "area": "Mournful Cliffside",
+    "level": 65
+   }
+  ]
+ },
+ "River_Drake": {
+  "campaign": [
+   {
+    "area": "Chimeral Wetlands",
+    "act": 3,
+    "level": 36
+   },
+   {
+    "area": "The Matlan Waterways",
+    "act": 3,
+    "level": 39
+   },
+   {
+    "area": "The Drowned City",
+    "act": 3,
+    "level": 40
+   }
+  ],
+  "maps": [
+   {
+    "area": "Creek",
+    "level": 65
+   }
+  ],
+  "genericMaps": true
+ },
+ "Bramble_Rhoa": {
+  "campaign": [
+   {
+    "area": "Hunting Grounds",
+    "act": 1,
+    "level": 10
+   }
+  ],
+  "maps": [
+   {
+    "area": "Steaming Springs",
+    "level": 65
+   },
+   {
+    "area": "Untainted Paradise",
+    "level": 65
+   }
+  ],
+  "genericMaps": true
+ },
+ "Nameless_Lurker": {
+  "maps": [
+   {
+    "area": "The Viridian Wildwood",
+    "level": 65
+   }
+  ]
+ },
+ "Pit_Hound": {
+  "campaign": [
+   {
+    "area": "The Grand Arena",
+    "act": 5,
+    "level": 56
+   }
+  ]
+ },
+ "Stoneback_Rhoa": {
+  "campaign": [
+   {
+    "area": "Shoreline Hideout",
+    "act": 4,
+    "level": 46
+   },
+   {
+    "area": "Whakapanu Island",
+    "act": 4,
+    "level": 46
+   }
+  ],
+  "maps": [
+   {
+    "area": "Azmerian Ranges",
+    "level": 65
+   },
+   {
+    "area": "Sprawling Jungle",
+    "level": 65
+   }
+  ],
+  "genericMaps": true
+ },
+ "Nameless_Horror": {
+  "maps": [
+   {
+    "area": "The Viridian Wildwood",
+    "level": 65
+   }
+  ]
+ },
+ "Primordial_Shrieker": {
+  "campaign": [
+   {
+    "area": "Blighted Crypt",
+    "act": 5,
+    "level": 58
+   }
+  ]
+ },
+ "Regurgitating_Vulture": {
+  "campaign": [
+   {
+    "area": "Deshar",
+    "act": 2,
+    "level": 28
+   }
+  ]
+ },
+ "Tombshrieker": {
+  "campaign": [
+   {
+    "area": "Traitor's Passage",
+    "act": 2,
+    "level": 19
+   },
+   {
+    "area": "Trial of the Sekhemas",
+    "act": 2,
+    "level": 22
+   },
+   {
+    "area": "Trial of the Sekhemas",
+    "act": 2,
+    "level": 22,
+    "floor": 1
+   },
+   {
+    "area": "Skull of the Titan",
+    "act": 2,
+    "level": 28
+   },
+   {
+    "area": "The Undercroft",
+    "act": 5,
+    "level": 58
+   }
+  ],
+  "maps": [
+   {
+    "area": "Ancient Gateway",
+    "level": 65
+   },
+   {
+    "area": "Eastern Gateway",
+    "level": 65
+   },
+   {
+    "area": "The Matriarch Halls",
+    "level": 65
+   },
+   {
+    "area": "The Patriarch Halls",
+    "level": 65
+   },
+   {
+    "area": "Western Gateway",
+    "level": 65
+   }
+  ],
+  "genericMaps": true
+ },
+ "Winged_Horror": {
+  "campaign": [
+   {
+    "area": "The Titan Grotto",
+    "act": 2,
+    "level": 22
+   },
+   {
+    "area": "Trial of the Sekhemas",
+    "act": 2,
+    "level": 22
+   },
+   {
+    "area": "Trial of the Sekhemas",
+    "act": 2,
+    "level": 22,
+    "floor": 4
+   },
+   {
+    "area": "The Undercroft",
+    "act": 5,
+    "level": 58
+   }
+  ],
+  "genericMaps": true
+ },
+ "Cultivated_Grove": {
+  "maps": [
+   {
+    "area": "Slash",
+    "level": 65
+   }
+  ],
+  "genericMaps": true
+ },
+ "Tendril_Prowler": {
+  "campaign": [
+   {
+    "area": "Ogham Manor",
+    "act": 1,
+    "level": 15
+   }
+  ],
+  "genericMaps": true
+ },
+ "Werewolf_Prowler": {
+  "campaign": [
+   {
+    "area": "The Grelwood",
+    "act": 1,
+    "level": 4
+   },
+   {
+    "area": "Ogham Farmlands",
+    "act": 1,
+    "level": 12
+   },
+   {
+    "area": "Ogham Village",
+    "act": 1,
+    "level": 13
+   }
+  ],
+  "maps": [
+   {
+    "area": "The Ezomyte Megaliths",
+    "level": 65
+   }
+  ],
+  "genericMaps": true
+ },
+ "Porcupine_Goliath": {
+  "campaign": [
+   {
+    "area": "Trial of the Sekhemas",
+    "act": 2,
+    "level": 22
+   },
+   {
+    "area": "Trial of the Sekhemas",
+    "act": 2,
+    "level": 22,
+    "floor": 3
+   },
+   {
+    "area": "Deshar",
+    "act": 2,
+    "level": 28
+   }
+  ],
+  "genericMaps": true
+ },
+ "Guardian_Lizard": {
+  "campaign": [
+   {
+    "area": "Eye of Hinekora",
+    "act": 4,
+    "level": 46
+   },
+   {
+    "area": "Tavakai's Dream",
+    "act": 6,
+    "level": 61
+   }
+  ],
+  "maps": [
+   {
+    "area": "Frenzied Village",
+    "level": 65
+   },
+   {
+    "area": "Sinkhole",
+    "level": 65
+   },
+   {
+    "area": "Morukoa Castle",
+    "level": 80
+   }
+  ],
+  "genericMaps": true
+ },
+ "Skittering_Jellycrab": {
+  "campaign": [
+   {
+    "area": "Singing Caverns",
+    "act": 4,
+    "level": 47
+   }
+  ],
+  "maps": [
+   {
+    "area": "Obscure Island",
+    "level": 65
+   },
+   {
+    "area": "Rugosa",
+    "level": 65
+   }
+  ],
+  "genericMaps": true
+ },
+ "Adorned_Scarab": {
+  "campaign": [
+   {
+    "area": "The Lost City",
+    "act": 2,
+    "level": 22
+   },
+   {
+    "area": "Trial of the Sekhemas",
+    "act": 2,
+    "level": 22
+   },
+   {
+    "area": "Trial of the Sekhemas",
+    "act": 2,
+    "level": 22,
+    "floor": 2
+   },
+   {
+    "area": "Trial of the Sekhemas",
+    "act": 2,
+    "level": 22,
+    "floor": 3
+   }
+  ],
+  "maps": [
+   {
+    "area": "Spring",
+    "level": 65
+   }
+  ],
+  "genericMaps": true
+ },
+ "Bloated_Maw": {
+  "campaign": [
+   {
+    "area": "The Cisterns",
+    "act": 5,
+    "level": 55
+   }
+  ]
+ },
+ "Cask_Crawler": {
+  "campaign": [
+   {
+    "area": "The Undercroft",
+    "act": 5,
+    "level": 58
+   }
+  ]
+ },
+ "Tarnished_Scarab": {
+  "campaign": [
+   {
+    "area": "Keth",
+    "act": 2,
+    "level": 21
+   },
+   {
+    "area": "Serpent Clan Stronghold",
+    "act": 2,
+    "level": 24
+   }
+  ],
+  "genericMaps": true
+ },
+ "Infested_Cadaver": {
+  "campaign": [
+   {
+    "area": "The Hallowed Tombs",
+    "act": 5,
+    "level": 56
+   }
+  ]
+ },
+ "Spiked_Ray": {
+  "campaign": [
+   {
+    "area": "Singing Caverns",
+    "act": 4,
+    "level": 47
+   }
+  ],
+  "genericMaps": true
+ },
+ "Dune_Lurker": {
+  "campaign": [
+   {
+    "area": "Valley of the Titans",
+    "act": 2,
+    "level": 21
+   },
+   {
+    "area": "Trial of the Sekhemas",
+    "act": 2,
+    "level": 22
+   },
+   {
+    "area": "Trial of the Sekhemas",
+    "act": 2,
+    "level": 22,
+    "floor": 3
+   }
+  ],
+  "genericMaps": true
+ },
+ "Sporebearer": {
+  "campaign": [
+   {
+    "area": "The Hallowed Tombs",
+    "act": 5,
+    "level": 56
+   }
+  ]
+ },
+ "Prowling_Chimeral": {
+  "campaign": [
+   {
+    "area": "Chimeral Wetlands",
+    "act": 3,
+    "level": 36
+   }
+  ],
+  "genericMaps": true
+ },
+ "Diretusk_Boar": {
+  "campaign": [
+   {
+    "area": "Infested Barrens",
+    "act": 3,
+    "level": 35
+   },
+   {
+    "area": "Chimeral Wetlands",
+    "act": 3,
+    "level": 36
+   }
+  ],
+  "maps": [
+   {
+    "area": "Steppe",
+    "level": 65
+   },
+   {
+    "area": "Sump",
+    "level": 65
+   }
+  ],
+  "genericMaps": true
+ },
+ "Nameless_Dweller": {
+  "maps": [
+   {
+    "area": "The Viridian Wildwood",
+    "level": 65
+   }
+  ]
+ },
+ "Alpha_Primate": {
+  "campaign": [
+   {
+    "area": "Jungle Ruins",
+    "act": 3,
+    "level": 34
+   }
+  ],
+  "genericMaps": true
+ },
+ "Blightmother": {
+  "campaign": [
+   {
+    "area": "Blighted Crypt",
+    "act": 5,
+    "level": 58
+   }
+  ]
+ },
+ "Skeleton_Spriggan": {
+  "campaign": [
+   {
+    "area": "Freythorn",
+    "act": 1,
+    "level": 11
+   },
+   {
+    "area": "Menacing Ritual Site",
+    "act": 3,
+    "level": 40
+   }
+  ],
+  "maps": [
+   {
+    "area": "The Ezomyte Megaliths",
+    "level": 65
+   }
+  ]
+ },
+ "Giant_Opossum": {
+  "campaign": [
+   {
+    "area": "The Cisterns",
+    "act": 5,
+    "level": 55
+   }
+  ]
+ },
+ "Ravenous_Cerberus": {
+  "campaign": [
+   {
+    "area": "The Grand Arena",
+    "act": 5,
+    "level": 56
+   }
+  ]
+ },
+ "Rootmaw_Mangler": {
+  "campaign": [
+   {
+    "area": "Gardens of Cecilia",
+    "act": 5,
+    "level": 57
+   }
+  ]
+ },
+ "Gilded_Beetle": {
+  "campaign": [
+   {
+    "area": "Trial of the Sekhemas",
+    "act": 2,
+    "level": 22
+   }
+  ]
+ },
+ "Infested_Octopus": {
+  "campaign": [
+   {
+    "area": "Isle of Decay",
+    "act": 4,
+    "level": 53
+   }
+  ]
+ },
+ "Antlion_Charger": {
+  "campaign": [
+   {
+    "area": "Jungle Ruins",
+    "act": 3,
+    "level": 34
+   },
+   {
+    "area": "Infested Barrens",
+    "act": 3,
+    "level": 35
+   }
+  ],
+  "maps": [
+   {
+    "area": "Woodland",
+    "level": 65
+   }
+  ],
+  "genericMaps": true
+ },
+ "Bramble_Hulk": {
+  "campaign": [
+   {
+    "area": "Hunting Grounds",
+    "act": 1,
+    "level": 10
+   }
+  ],
+  "maps": [
+   {
+    "area": "Untainted Paradise",
+    "level": 65
+   }
+  ],
+  "genericMaps": true
+ },
+ "Cinderback_Crab": {
+  "campaign": [
+   {
+    "area": "Isle of Kin",
+    "act": 4,
+    "level": 46
+   }
+  ]
+ },
+ "Gargantuan_Wasp": {
+  "campaign": [
+   {
+    "area": "Arastas",
+    "act": 4,
+    "level": 52
+   }
+  ],
+  "maps": [
+   {
+    "area": "Mournful Cliffside",
+    "level": 65
+   },
+   {
+    "area": "Trenches",
+    "level": 65
+   }
+  ],
+  "genericMaps": true
+ },
+ "Nameless_Hulk": {
+  "maps": [
+   {
+    "area": "The Viridian Wildwood",
+    "level": 65
+   }
+  ]
+ },
+ "Plague_Harvester": {
+  "campaign": [
+   {
+    "area": "Mawdun Quarry",
+    "act": 2,
+    "level": 17
+   },
+   {
+    "area": "The Dreadnought's Wake",
+    "act": 2,
+    "level": 30
+   },
+   {
+    "area": "Dreadnought",
+    "act": 2,
+    "level": 31
+   }
+  ],
+  "genericMaps": true
+ },
+ "Quadrilla": {
+  "campaign": [
+   {
+    "area": "Jungle Ruins",
+    "act": 3,
+    "level": 34
+   },
+   {
+    "area": "Menacing Ritual Site",
+    "act": 3,
+    "level": 40
+   },
+   {
+    "area": "Foreboding Village",
+    "act": 3,
+    "level": 44
+   }
+  ],
+  "maps": [
+   {
+    "area": "Commune of the Lost",
+    "level": 65
+   },
+   {
+    "area": "Ominous Altar",
+    "level": 65
+   },
+   {
+    "area": "Riverside",
+    "level": 65
+   },
+   {
+    "area": "Rupture",
+    "level": 65
+   }
+  ],
+  "genericMaps": true
+ },
+ "Rageful_Minotaur": {
+  "campaign": [
+   {
+    "area": "The Grand Arena",
+    "act": 5,
+    "level": 56
+   }
+  ]
+ },
+ "Sun_Clan_Scavenger": {
+  "campaign": [
+   {
+    "area": "Vastiri Outskirts",
+    "act": 2,
+    "level": 16
+   },
+   {
+    "area": "The Bone Pits",
+    "act": 2,
+    "level": 22
+   }
+  ],
+  "maps": [
+   {
+    "area": "Mesa",
+    "level": 65
+   },
+   {
+    "area": "Precursor Tower",
+    "level": 65
+   },
+   {
+    "area": "Savannah",
+    "level": 65
+   },
+   {
+    "area": "Wetlands",
+    "level": 65
+   }
+  ],
+  "genericMaps": true
+ },
+ "Amphibious_Prowler": {
+  "campaign": [
+   {
+    "area": "Singing Caverns",
+    "act": 4,
+    "level": 47
+   }
+  ],
+  "maps": [
+   {
+    "area": "Obscure Island",
+    "level": 65
+   }
+  ],
+  "genericMaps": true
+ },
+ "Goliath_Shrike": {
+  "campaign": [
+   {
+    "area": "Shrike Island",
+    "act": 4,
+    "level": 46
+   }
+  ],
+  "maps": [
+   {
+    "area": "Colony",
+    "level": 65
+   },
+   {
+    "area": "Secluded Temple",
+    "level": 65
+   }
+  ],
+  "genericMaps": true
+ },
+ "The_Ninth_Treasure_of_Keth": {
+  "campaign": [
+   {
+    "area": "The Lost City",
+    "act": 2,
+    "level": 22
+   }
+  ]
+ },
+ "Blighted_Corpsepincer": {
+  "campaign": [
+   {
+    "area": "Blighted Crypt",
+    "act": 5,
+    "level": 58
+   }
+  ]
+ },
+ "Scarecrow_Beast": {
+  "campaign": [
+   {
+    "area": "Ogham Farmlands",
+    "act": 1,
+    "level": 12
+   }
+  ],
+  "maps": [
+   {
+    "area": "Farmlands Hideout",
+    "level": 65
+   },
+   {
+    "area": "Plantation",
+    "level": 65
+   }
+  ],
+  "genericMaps": true
+ },
+ "Spiked_Scuttler": {
+  "campaign": [
+   {
+    "area": "Shoreline Hideout",
+    "act": 4,
+    "level": 46
+   },
+   {
+    "area": "Whakapanu Island",
+    "act": 4,
+    "level": 46
+   }
+  ],
+  "maps": [
+   {
+    "area": "Ice Cave",
+    "level": 65
+   }
+  ],
+  "genericMaps": true
+ },
+ "Vile_Vulture": {
+  "campaign": [
+   {
+    "area": "Deshar",
+    "act": 2,
+    "level": 28
+   },
+   {
+    "area": "The Spires of Deshar",
+    "act": 2,
+    "level": 30
+   },
+   {
+    "area": "Shrike Island",
+    "act": 4,
+    "level": 46
+   }
+  ],
+  "maps": [
+   {
+    "area": "Confluence",
+    "level": 65
+   },
+   {
+    "area": "Secluded Temple",
+    "level": 65
+   }
+  ],
+  "genericMaps": true
+ },
+ "Morvak%2C_the_Infernal": {
+  "maps": [
+   {
+    "area": "Canyon",
+    "level": 65,
+    "boss": true
+   }
+  ]
+ },
+ "Ryaldon%2C_the_Flaming_Tyrant": {
+  "maps": [
+   {
+    "area": "Impenetrable Fortress",
+    "level": 65,
+    "boss": true
+   }
+  ]
+ },
+ "Vornas%2C_the_Fell_Flame": {
+  "campaign": [
+   {
+    "area": "Fortified Gate",
+    "act": 2,
+    "level": 23,
+    "boss": true
+   }
+  ]
+ },
+ "Mighty_Silverfist": {
+  "campaign": [
+   {
+    "area": "Jungle Ruins",
+    "act": 3,
+    "level": 34,
+    "boss": true
+   }
+  ]
+ },
+ "The_Frostborn_Fiend": {
+  "maps": [
+   {
+    "area": "Ice Cave",
+    "level": 65,
+    "boss": true
+   }
+  ]
+ },
+ "Zekoa%2C_the_Headcrusher": {
+  "maps": [
+   {
+    "area": "Riverside",
+    "level": 65,
+    "boss": true
+   },
+   {
+    "area": "Rupture",
+    "level": 65,
+    "boss": true
+   }
+  ]
+ },
+ "The_Rabid_King": {
+  "maps": [
+   {
+    "area": "Septic",
+    "level": 65,
+    "boss": true
+   }
+  ]
+ },
+ "The_Vermin_Lord": {
+  "campaign": [
+   {
+    "area": "The Cisterns",
+    "act": 5,
+    "level": 55,
+    "boss": true
+   }
+  ]
+ },
+ "The_Black_Crow": {
+  "maps": [
+   {
+    "area": "Blooming Field",
+    "level": 65,
+    "boss": true
+   },
+   {
+    "area": "Slash",
+    "level": 65,
+    "boss": true
+   }
+  ]
+ },
+ "The_Crowbell": {
+  "campaign": [
+   {
+    "area": "Hunting Grounds",
+    "act": 1,
+    "level": 10,
+    "boss": true
+   }
+  ]
+ },
+ "Crizar%2C_the_Glacial_Screech": {
+  "maps": [
+   {
+    "area": "Ominous Altar",
+    "level": 65,
+    "boss": true
+   }
+  ]
+ },
+ "Rakkar%2C_the_Frozen_Talon": {
+  "campaign": [
+   {
+    "area": "Menacing Ritual Site",
+    "act": 3,
+    "level": 40,
+    "boss": true
+   }
+  ]
+ },
+ "Great_White_One": {
+  "campaign": [
+   {
+    "area": "Whakapanu Island",
+    "act": 4,
+    "level": 46,
+    "boss": true
+   }
+  ]
+ },
+ "The_Sandstrider": {
+  "maps": [
+   {
+    "area": "Sandspit",
+    "level": 65,
+    "boss": true
+   }
+  ]
+ },
+ "Bahlak%2C_the_Sky_Seer": {
+  "campaign": [
+   {
+    "area": "The Trial of Chaos",
+    "act": 3,
+    "level": 38,
+    "boss": true
+   }
+  ],
+  "maps": [
+   {
+    "area": "Cenotes",
+    "level": 65,
+    "boss": true
+   }
+  ]
+ },
+ "Thraeven%2C_Wing_of_Winter": {
+  "maps": [
+   {
+    "area": "Frozen Falls",
+    "level": 65,
+    "boss": true
+   }
+  ]
+ },
+ "Gorian%2C_the_Moving_Earth": {
+  "maps": [
+   {
+    "area": "Bloodwood",
+    "level": 65,
+    "boss": true
+   },
+   {
+    "area": "Swarm",
+    "level": 65,
+    "boss": true
+   },
+   {
+    "area": "Trenches",
+    "level": 65,
+    "boss": true
+   }
+  ]
+ },
+ "The_Blind_Beast": {
+  "campaign": [
+   {
+    "area": "Isle of Kin",
+    "act": 4,
+    "level": 46,
+    "boss": true
+   }
+  ]
+ },
+ "The_Ravenous_Fang": {
+  "maps": [
+   {
+    "area": "Caldera",
+    "level": 65,
+    "boss": true
+   }
+  ]
+ },
+ "Scourge_of_the_Skies": {
+  "campaign": [
+   {
+    "area": "Shrike Island",
+    "act": 4,
+    "level": 46,
+    "boss": true
+   }
+  ]
+ },
+ "Uxmal%2C_the_Beastlord": {
+  "campaign": [
+   {
+    "area": "The Trial of Chaos",
+    "act": 3,
+    "level": 38,
+    "boss": true
+   }
+  ]
+ },
+ "Xyclucian%2C_the_Chimera": {
+  "campaign": [
+   {
+    "area": "Chimeral Wetlands",
+    "act": 3,
+    "level": 36,
+    "boss": true
+   }
+  ]
+ },
+ "Netor%2C_the_Gem-Crusted": {
+  "maps": [
+   {
+    "area": "Circuit",
+    "level": 65,
+    "boss": true
+   },
+   {
+    "area": "Domicile",
+    "level": 65,
+    "boss": true
+   }
+  ]
+ },
+ "Siro%2C_the_Tortured_Beast": {
+  "campaign": [
+   {
+    "area": "Estate of the High Templar",
+    "act": 5,
+    "level": 58,
+    "boss": true
+   }
+  ]
+ },
+ "Rathbreaker": {
+  "campaign": [
+   {
+    "area": "Vastiri Outskirts",
+    "act": 2,
+    "level": 16,
+    "boss": true
+   }
+  ]
+ },
+ "Caedron%2C_the_Hyena_Lord": {
+  "maps": [
+   {
+    "area": "Savannah",
+    "level": 65,
+    "boss": true
+   },
+   {
+    "area": "Wetlands",
+    "level": 65,
+    "boss": true
+   }
+  ]
+ },
+ "The_Devourer": {
+  "campaign": [
+   {
+    "area": "Mud Burrow",
+    "act": 1,
+    "level": 3,
+    "boss": true
+   }
+  ]
+ },
+ "Ashar%2C_the_Sand_Mother": {
+  "campaign": [
+   {
+    "area": "Trial of the Sekhemas",
+    "act": 2,
+    "level": 22
+   }
+  ]
+ },
+ "Bramble_Burrower": {
+  "campaign": [
+   {
+    "area": "Hunting Grounds",
+    "act": 1,
+    "level": 10
+   }
+  ],
+  "maps": [
+   {
+    "area": "Untainted Paradise",
+    "level": 65
+   }
+  ],
+  "genericMaps": true
+ },
+ "Chetza%2C_the_Feathered_Plague": {
+  "campaign": [
+   {
+    "area": "The Trial of Chaos",
+    "act": 3,
+    "level": 38,
+    "boss": true
+   }
+  ],
+  "maps": [
+   {
+    "area": "Colony",
+    "level": 65,
+    "boss": true
+   },
+   {
+    "area": "Lost Towers",
+    "level": 65,
+    "boss": true
+   }
+  ]
+ },
+ "Fungal_Reaver": {
+  "campaign": [
+   {
+    "area": "The Hallowed Tombs",
+    "act": 5,
+    "level": 56
+   }
+  ]
+ },
+ "Giant_Maw": {
+  "campaign": [
+   {
+    "area": "Singing Caverns",
+    "act": 4,
+    "level": 47
+   }
+  ],
+  "maps": [
+   {
+    "area": "Rugosa",
+    "level": 65
+   }
+  ],
+  "genericMaps": true
+ },
+ "Gilgakire%2C_the_Sand_Stalker": {
+  "campaign": [
+   {
+    "area": "Kinfolk Bestiary",
+    "act": 4,
+    "level": 47,
+    "boss": true
+   }
+  ]
+ },
+ "Gressor-Kul%2C_the_Apex": {
+  "maps": [
+   {
+    "area": "Augury",
+    "level": 65,
+    "boss": true
+   },
+   {
+    "area": "Bluff",
+    "level": 65,
+    "boss": true
+   }
+  ]
+ },
+ "Karash%2C_The_Dune_Dweller": {
+  "maps": [
+   {
+    "area": "Mesa",
+    "level": 65,
+    "boss": true
+   },
+   {
+    "area": "Precursor Tower",
+    "level": 65
+   },
+   {
+    "area": "Raucous Menagerie",
+    "level": 65,
+    "boss": true
+   }
+  ]
+ },
+ "Nameless_Burrower": {
+  "maps": [
+   {
+    "area": "The Viridian Wildwood",
+    "level": 65
+   }
+  ]
+ },
+ "Parasitic_Monstrosity": {
+  "campaign": [
+   {
+    "area": "Gardens of Cecilia",
+    "act": 5,
+    "level": 57
+   },
+   {
+    "area": "Heretical Temple",
+    "act": 5,
+    "level": 60
+   }
+  ]
+ },
+ "The_Noxious_Behemoth": {
+  "campaign": [
+   {
+    "area": "Chimeral Wetlands",
+    "act": 3,
+    "level": 36
+   }
+  ]
+ },
+ "Treant_Fungalreaver": {
+  "maps": [
+   {
+    "area": "The Viridian Wildwood",
+    "level": 65
+   }
+  ]
+ },
+ "Primal_Spirit": {
+  "campaign": [
+   {
+    "area": "Eye of Hinekora",
+    "act": 4,
+    "level": 46
+   }
+  ]
+ },
+ "Akthi%2C_the_Final_Sting": {
+  "maps": [
+   {
+    "area": "Arid Plains",
+    "level": 65,
+    "boss": true
+   }
+  ]
+ },
+ "Anundr%2C_the_Sandworm": {
+  "maps": [
+   {
+    "area": "Arid Plains",
+    "level": 65,
+    "boss": true
+   }
+  ]
+ },
+ "Bloodthief_Queen": {
+  "campaign": [
+   {
+    "area": "Sandswept Marsh",
+    "act": 3,
+    "level": 33
+   }
+  ]
+ },
+ "Clawcrunch": {
+  "campaign": [
+   {
+    "area": "Whakapanu Island",
+    "act": 4,
+    "level": 46
+   }
+  ]
+ },
+ "Carnivorous_Thorns": {
+  "campaign": [
+   {
+    "area": "Gardens of Cecilia",
+    "act": 5,
+    "level": 57
+   },
+   {
+    "area": "Heretical Temple",
+    "act": 5,
+    "level": 60
+   }
+  ]
+ },
+ "Black_Strider": {
+  "campaign": [
+   {
+    "area": "The Titan Grotto",
+    "act": 2,
+    "level": 22
+   },
+   {
+    "area": "Trial of the Sekhemas",
+    "act": 2,
+    "level": 22
+   },
+   {
+    "area": "Trial of the Sekhemas",
+    "act": 2,
+    "level": 22,
+    "floor": 1
+   },
+   {
+    "area": "Deshar",
+    "act": 2,
+    "level": 28
+   },
+   {
+    "area": "The Undercroft",
+    "act": 5,
+    "level": 58
+   }
+  ],
+  "maps": [
+   {
+    "area": "Ancient Gateway",
+    "level": 65
+   },
+   {
+    "area": "Eastern Gateway",
+    "level": 65
+   },
+   {
+    "area": "Spider Woods",
+    "level": 65
+   },
+   {
+    "area": "The Matriarch Halls",
+    "level": 65
+   },
+   {
+    "area": "The Patriarch Halls",
+    "level": 65
+   },
+   {
+    "area": "Western Gateway",
+    "level": 65
+   }
+  ],
+  "genericMaps": true
+ },
+ "Count_Geonor": {
+  "campaign": [
+   {
+    "area": "Ogham Manor",
+    "act": 1,
+    "level": 15,
+    "boss": true
+   }
+  ],
+  "maps": [
+   {
+    "area": "Western Enigma Chamber",
+    "level": 75,
+    "boss": true
+   },
+   {
+    "area": "The Iron Citadel",
+    "level": 80,
+    "boss": true
+   }
+  ]
+ },
+ "Guardian_Turtle": {
+  "campaign": [
+   {
+    "area": "Eye of Hinekora",
+    "act": 4,
+    "level": 46
+   }
+  ],
+  "maps": [
+   {
+    "area": "Sinkhole",
+    "level": 65
+   }
+  ],
+  "genericMaps": true
+ },
+ "Subdued_Behemoth": {
+  "campaign": [
+   {
+    "area": "Isle of Kin",
+    "act": 4,
+    "level": 46
+   },
+   {
+    "area": "Kinfolk Bestiary",
+    "act": 4,
+    "level": 47
+   },
+   {
+    "area": "Volcanic Warrens",
+    "act": 4,
+    "level": 47
+   }
+  ]
+ },
+ "Mimbok%2C_the_Enslaved": {
+  "campaign": [
+   {
+    "area": "Isle of Kin",
+    "act": 4,
+    "level": 46
+   }
+  ]
+ },
+ "Drudge_Osseodon": {
+  "campaign": [
+   {
+    "area": "The Bone Pits",
+    "act": 2,
+    "level": 22
+   }
+  ],
+  "genericMaps": true
+ },
+ "Spire_Burrower": {
+  "campaign": [
+   {
+    "area": "Trial of the Sekhemas",
+    "act": 2,
+    "level": 22
+   }
+  ]
+ },
+ "Elephant_Tortoise": {
+  "campaign": [
+   {
+    "area": "Shoreline Hideout",
+    "act": 4,
+    "level": 46
+   },
+   {
+    "area": "Whakapanu Island",
+    "act": 4,
+    "level": 46
+   }
+  ],
+  "maps": [
+   {
+    "area": "Azmerian Ranges",
+    "level": 65
+   }
+  ],
+  "genericMaps": true
+ },
+ "Chained_Chimera": {
+  "campaign": [
+   {
+    "area": "The Grand Arena",
+    "act": 5,
+    "level": 56
+   }
+  ]
+ }
+}
