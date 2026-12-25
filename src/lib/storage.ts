@@ -5,7 +5,7 @@ const KEY = 'spirit-zoo-build-v1';
 
 export function defaultState(): BuildState {
   return {
-    sources: { campaign: 100, armour: 0, amulet: 0, sceptre: 0, other: 0 },
+    sources: { campaign: 100, armour: 0, amulet: 0, sceptre: 0, other: 0, inc: 0 },
     efficiency: { idols: 0, easyGoing: false, trustedKinship: false, companionInc: 0, nonCompanionInc: 0 },
     yriel: false,
     sylvan: false,
@@ -21,7 +21,7 @@ export function exampleState(): BuildState {
     { uid: uid(), kind: 'beast', slug: 'Bramble_Rhoa', name: 'Bramble Rhoa', pct: 34.2, enabled: true },
   ];
   return {
-    sources: { campaign: 100, armour: 0, amulet: 0, sceptre: 0, other: 60 },
+    sources: { campaign: 100, armour: 0, amulet: 0, sceptre: 0, other: 60, inc: 0 },
     efficiency: { idols: 3, easyGoing: true, trustedKinship: false, companionInc: 0, nonCompanionInc: 0 },
     yriel: false,
     sylvan: true,
@@ -33,6 +33,10 @@ const CATS: SkillCat[] = ['companion', 'herald', 'meta', 'minion', 'buff'];
 
 function num(v: unknown, fallback: number): number {
   return typeof v === 'number' && Number.isFinite(v) && v >= 0 ? v : fallback;
+}
+
+function numSigned(v: unknown, fallback: number, min: number, max: number): number {
+  return typeof v === 'number' && Number.isFinite(v) ? Math.max(min, Math.min(max, v)) : fallback;
 }
 
 function bool(v: unknown): boolean {
@@ -78,13 +82,14 @@ export function loadState(): BuildState {
         amulet: num(src.amulet, 0),
         sceptre: num(src.sceptre, 0),
         other: num(src.other, 0),
+        inc: numSigned(src.inc, 0, -100, 1000),
       },
       efficiency: {
         idols: num(eff.idols, 0),
         easyGoing: bool(eff.easyGoing),
         trustedKinship: bool(eff.trustedKinship),
-        companionInc: num(eff.companionInc, 0),
-        nonCompanionInc: num(eff.nonCompanionInc, 0),
+        companionInc: numSigned(eff.companionInc, 0, -100, 300),
+        nonCompanionInc: numSigned(eff.nonCompanionInc, 0, -100, 300),
       },
       yriel: bool(data.yriel),
       sylvan: bool(data.sylvan),

@@ -1,7 +1,8 @@
 import type { BudgetRow, BuildState, Efficiency, SpiritSources } from './types';
 
 export function maxSpirit(s: SpiritSources): number {
-  return s.campaign + s.armour + s.amulet + s.sceptre + s.other;
+  const base = s.campaign + s.armour + s.amulet + s.sceptre + s.other;
+  return Math.max(0, Math.floor(base * (1 + s.inc / 100) + 0.5));
 }
 
 export type Reservation = {
@@ -86,6 +87,7 @@ export function companionLimit(state: BuildState): LimitInfo {
 }
 
 export function fmtSpirit(n: number): string {
+  if (!Number.isFinite(n)) return '∞';
   const rounded = Math.round(n * 10) / 10;
   return Number.isInteger(rounded) ? String(rounded) : rounded.toFixed(1);
 }

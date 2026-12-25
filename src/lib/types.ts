@@ -54,6 +54,7 @@ export type SpiritSources = {
   amulet: number;
   sceptre: number;
   other: number;
+  inc: number;
 };
 
 export type BuildState = {
