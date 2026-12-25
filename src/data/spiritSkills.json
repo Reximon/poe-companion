@@ -1,0 +1,570 @@
+[
+{
+"slug": "Alchemists_Boon",
+"name": "Alchemist's Boon",
+"cost": 30,
+"cat": "buff",
+"icon": "/icons/Alchemists_Boon.webp",
+"note": null
+},
+{
+"slug": "Arcane_Parry",
+"name": "Arcane Parry",
+"cost": 30,
+"cat": "buff",
+"icon": "/icons/Arcane_Parry.webp",
+"note": null
+},
+{
+"slug": "Archmage",
+"name": "Archmage",
+"cost": 100,
+"cat": "buff",
+"icon": "/icons/Archmage.webp",
+"note": null
+},
+{
+"slug": "Arctic_Armour",
+"name": "Arctic Armour",
+"cost": 30,
+"cat": "buff",
+"icon": "/icons/Arctic_Armour.webp",
+"note": null
+},
+{
+"slug": "Attrition",
+"name": "Attrition",
+"cost": 30,
+"cat": "buff",
+"icon": "/icons/Attrition.webp",
+"note": null
+},
+{
+"slug": "Azmerian_Wolf",
+"name": "Azmerian Wolf",
+"cost": null,
+"cat": "companion",
+"icon": "/icons/Azmerian_Wolf.webp",
+"note": "Coste no publicado en poe2db: ajústalo a mano"
+},
+{
+"slug": "Barkskin",
+"name": "Barkskin",
+"cost": 30,
+"cat": "buff",
+"icon": "/icons/Barkskin.webp",
+"note": null
+},
+{
+"slug": "Barrier_Invocation",
+"name": "Barrier Invocation",
+"cost": 30,
+"cat": "meta",
+"icon": "/icons/Barrier_Invocation.webp",
+"note": null
+},
+{
+"slug": "Berserk",
+"name": "Berserk",
+"cost": 30,
+"cat": "buff",
+"icon": "/icons/Berserk.webp",
+"note": null
+},
+{
+"slug": "Blasphemy",
+"name": "Blasphemy",
+"cost": 60,
+"cat": "meta",
+"icon": "/icons/Blasphemy.webp",
+"note": "60 Spirit por cada maldición engarzada"
+},
+{
+"slug": "Blink",
+"name": "Blink",
+"cost": 60,
+"cat": "buff",
+"icon": "/icons/Blink.webp",
+"note": null
+},
+{
+"slug": "Briarpatch",
+"name": "Briarpatch",
+"cost": null,
+"cat": "buff",
+"icon": "/icons/Briarpatch.webp",
+"note": null
+},
+{
+"slug": "Cackling_Companions",
+"name": "Cackling Companions",
+"cost": null,
+"cat": "companion",
+"icon": "/icons/Cackling_Companions.webp",
+"note": "Coste no publicado en poe2db: ajústalo a mano"
+},
+{
+"slug": "Cast_on_Critical",
+"name": "Cast on Critical",
+"cost": 100,
+"cat": "meta",
+"icon": "/icons/Cast_on_Critical.webp",
+"note": null
+},
+{
+"slug": "Cast_on_Dodge",
+"name": "Cast on Dodge",
+"cost": 100,
+"cat": "meta",
+"icon": "/icons/Cast_on_Dodge.webp",
+"note": null
+},
+{
+"slug": "Cast_on_Elemental_Ailment",
+"name": "Cast on Elemental Ailment",
+"cost": 100,
+"cat": "meta",
+"icon": "/icons/Cast_on_Elemental_Ailment.webp",
+"note": null
+},
+{
+"slug": "Cast_on_Minion_Death",
+"name": "Cast on Minion Death",
+"cost": 30,
+"cat": "meta",
+"icon": "/icons/Cast_on_Minion_Death.webp",
+"note": null
+},
+{
+"slug": "Charge_Regulation",
+"name": "Charge Regulation",
+"cost": 30,
+"cat": "buff",
+"icon": "/icons/Charge_Regulation.webp",
+"note": null
+},
+{
+"slug": "Cloak_of_Darkness",
+"name": "Cloak of Darkness",
+"cost": 60,
+"cat": "buff",
+"icon": "/icons/Cloak_of_Darkness.webp",
+"note": null
+},
+{
+"slug": "Combat_Frenzy",
+"name": "Combat Frenzy",
+"cost": 30,
+"cat": "buff",
+"icon": "/icons/Combat_Frenzy.webp",
+"note": null
+},
+{
+"slug": "Convalescence",
+"name": "Convalescence",
+"cost": 30,
+"cat": "buff",
+"icon": "/icons/Convalescence.webp",
+"note": null
+},
+{
+"slug": "Dead_Ringer",
+"name": "Dead Ringer",
+"cost": 100,
+"cat": "companion",
+"icon": "/icons/Dead_Ringer.webp",
+"note": null
+},
+{
+"slug": "Defiance_Banner",
+"name": "Defiance Banner",
+"cost": 30,
+"cat": "buff",
+"icon": "/icons/Defiance_Banner.webp",
+"note": null
+},
+{
+"slug": "Demon_Magus",
+"name": "Demon Magus",
+"cost": null,
+"cat": "companion",
+"icon": "/icons/Demon_Magus.webp",
+"note": "Coste no publicado en poe2db: ajústalo a mano"
+},
+{
+"slug": "Dread_Banner",
+"name": "Dread Banner",
+"cost": 30,
+"cat": "buff",
+"icon": "/icons/Dread_Banner.webp",
+"note": null
+},
+{
+"slug": "Elemental_Conflux",
+"name": "Elemental Conflux",
+"cost": 60,
+"cat": "buff",
+"icon": "/icons/Elemental_Conflux.webp",
+"note": null
+},
+{
+"slug": "Elemental_Invocation",
+"name": "Elemental Invocation",
+"cost": 60,
+"cat": "meta",
+"icon": "/icons/Elemental_Invocation.webp",
+"note": null
+},
+{
+"slug": "Eternal_Rage",
+"name": "Eternal Rage",
+"cost": 100,
+"cat": "buff",
+"icon": "/icons/Eternal_Rage.webp",
+"note": null
+},
+{
+"slug": "Feral_Invocation",
+"name": "Feral Invocation",
+"cost": 60,
+"cat": "meta",
+"icon": "/icons/Feral_Invocation.webp",
+"note": null
+},
+{
+"slug": "Ghost_Dance",
+"name": "Ghost Dance",
+"cost": 30,
+"cat": "buff",
+"icon": "/icons/Ghost_Dance.webp",
+"note": null
+},
+{
+"slug": "Grim_Bargain",
+"name": "Grim Bargain",
+"cost": 60,
+"cat": "buff",
+"icon": "/icons/Grim_Bargain.webp",
+"note": null
+},
+{
+"slug": "Grim_Feast",
+"name": "Grim Feast",
+"cost": 30,
+"cat": "minion",
+"icon": "/icons/Grim_Feast.webp",
+"note": null
+},
+{
+"slug": "Herald_of_Blood",
+"name": "Herald of Blood",
+"cost": 30,
+"cat": "herald",
+"icon": "/icons/Herald_of_Blood.webp",
+"note": null
+},
+{
+"slug": "Herald_of_Ice",
+"name": "Herald of Ice",
+"cost": 30,
+"cat": "herald",
+"icon": "/icons/Herald_of_Ice.webp",
+"note": null
+},
+{
+"slug": "Herald_of_Plague",
+"name": "Herald of Plague",
+"cost": 30,
+"cat": "herald",
+"icon": "/icons/Herald_of_Plague.webp",
+"note": null
+},
+{
+"slug": "Herald_of_Thunder",
+"name": "Herald of Thunder",
+"cost": 30,
+"cat": "herald",
+"icon": "/icons/Herald_of_Thunder.webp",
+"note": null
+},
+{
+"slug": "Iron_Ward",
+"name": "Iron Ward",
+"cost": 30,
+"cat": "buff",
+"icon": "/icons/Iron_Ward.webp",
+"note": null
+},
+{
+"slug": "Jagged_Edge",
+"name": "Jagged Edge",
+"cost": 30,
+"cat": "buff",
+"icon": "/icons/Jagged_Edge.webp",
+"note": null
+},
+{
+"slug": "Keeper_of_the_Flame",
+"name": "Keeper of the Flame",
+"cost": null,
+"cat": "companion",
+"icon": "/icons/Keeper_of_the_Flame.webp",
+"note": "Coste no publicado en poe2db: ajústalo a mano"
+},
+{
+"slug": "Lingering_Illusion",
+"name": "Lingering Illusion",
+"cost": 30,
+"cat": "buff",
+"icon": "/icons/Lingering_Illusion.webp",
+"note": null
+},
+{
+"slug": "Magma_Barrier",
+"name": "Magma Barrier",
+"cost": 30,
+"cat": "buff",
+"icon": "/icons/Magma_Barrier.webp",
+"note": null
+},
+{
+"slug": "Mana_Remnants",
+"name": "Mana Remnants",
+"cost": 30,
+"cat": "buff",
+"icon": "/icons/Mana_Remnants.webp",
+"note": null
+},
+{
+"slug": "Manifest_Weapon",
+"name": "Manifest Weapon",
+"cost": null,
+"cat": "companion",
+"icon": "/icons/Manifest_Weapon.webp",
+"note": "Coste no publicado en poe2db: ajústalo a mano"
+},
+{
+"slug": "Mist_Raven",
+"name": "Mist Raven",
+"cost": null,
+"cat": "companion",
+"icon": "/icons/Mist_Raven.webp",
+"note": "Coste no publicado en poe2db: ajústalo a mano"
+},
+{
+"slug": "Overwhelming_Presence",
+"name": "Overwhelming Presence",
+"cost": 30,
+"cat": "buff",
+"icon": "/icons/Overwhelming_Presence.webp",
+"note": null
+},
+{
+"slug": "Plague_Bearer",
+"name": "Plague Bearer",
+"cost": 30,
+"cat": "buff",
+"icon": "/icons/Plague_Bearer.webp",
+"note": null
+},
+{
+"slug": "Projected_Mirage",
+"name": "Projected Mirage",
+"cost": 60,
+"cat": "meta",
+"icon": "/icons/Projected_Mirage.webp",
+"note": null
+},
+{
+"slug": "Raging_Spirits",
+"name": "Raging Spirits",
+"cost": 30,
+"cat": "minion",
+"icon": "/icons/Raging_Spirits.webp",
+"note": null
+},
+{
+"slug": "Ravenous_Swarm",
+"name": "Ravenous Swarm",
+"cost": 30,
+"cat": "minion",
+"icon": "/icons/Ravenous_Swarm.webp",
+"note": null
+},
+{
+"slug": "Reapers_Invocation",
+"name": "Reaper's Invocation",
+"cost": 30,
+"cat": "meta",
+"icon": "/icons/Reapers_Invocation.webp",
+"note": null
+},
+{
+"slug": "Rhoa_Mount",
+"name": "Rhoa Mount",
+"cost": 100,
+"cat": "companion",
+"icon": "/icons/Rhoa_Mount.webp",
+"note": null
+},
+{
+"slug": "Sacrifice",
+"name": "Sacrifice",
+"cost": 60,
+"cat": "minion",
+"icon": "/icons/Sacrifice.webp",
+"note": null
+},
+{
+"slug": "Savage_Fury",
+"name": "Savage Fury",
+"cost": 30,
+"cat": "buff",
+"icon": "/icons/Savage_Fury.webp",
+"note": null
+},
+{
+"slug": "Scavenged_Plating",
+"name": "Scavenged Plating",
+"cost": 30,
+"cat": "buff",
+"icon": "/icons/Scavenged_Plating.webp",
+"note": null
+},
+{
+"slug": "Scrap_Collector",
+"name": "Scrap Collector",
+"cost": 30,
+"cat": "buff",
+"icon": "/icons/Scrap_Collector.webp",
+"note": null
+},
+{
+"slug": "Seething_Metal",
+"name": "Seething Metal",
+"cost": 30,
+"cat": "buff",
+"icon": "/icons/Seething_Metal.webp",
+"note": null
+},
+{
+"slug": "Shard_Scavenger",
+"name": "Shard Scavenger",
+"cost": 30,
+"cat": "buff",
+"icon": "/icons/Shard_Scavenger.webp",
+"note": null
+},
+{
+"slug": "Siphon_Elements",
+"name": "Siphon Elements",
+"cost": 30,
+"cat": "buff",
+"icon": "/icons/Siphon_Elements.webp",
+"note": null
+},
+{
+"slug": "Spirit_Vessel",
+"name": "Spirit Vessel",
+"cost": null,
+"cat": "companion",
+"icon": "/icons/Spirit_Vessel.webp",
+"note": "Coste no publicado en poe2db: ajústalo a mano"
+},
+{
+"slug": "Spirits_of_Solerai",
+"name": "Spirits of Solerai",
+"cost": 30,
+"cat": "buff",
+"icon": "/icons/Spirits_of_Solerai.webp",
+"note": null
+},
+{
+"slug": "Summon_Companion",
+"name": "Summon Companion",
+"cost": 100,
+"cat": "companion",
+"icon": "/icons/Summon_Companion.webp",
+"note": null
+},
+{
+"slug": "Summon_Squire",
+"name": "Summon Squire",
+"cost": null,
+"cat": "companion",
+"icon": "/icons/Summon_Squire.webp",
+"note": "Coste no publicado en poe2db: ajústalo a mano"
+},
+{
+"slug": "Time_of_Need",
+"name": "Time of Need",
+"cost": 30,
+"cat": "buff",
+"icon": "/icons/Time_of_Need.webp",
+"note": null
+},
+{
+"slug": "Trail_of_Caltrops",
+"name": "Trail of Caltrops",
+"cost": 30,
+"cat": "buff",
+"icon": "/icons/Trail_of_Caltrops.webp",
+"note": null
+},
+{
+"slug": "Trinity",
+"name": "Trinity",
+"cost": 100,
+"cat": "buff",
+"icon": "/icons/Trinity.webp",
+"note": null
+},
+{
+"slug": "War_Banner",
+"name": "War Banner",
+"cost": 30,
+"cat": "buff",
+"icon": "/icons/War_Banner.webp",
+"note": null
+},
+{
+"slug": "Werewolf_Pack",
+"name": "Werewolf Pack",
+"cost": null,
+"cat": "companion",
+"icon": "/icons/Werewolf_Pack.webp",
+"note": "Coste no publicado en poe2db: ajústalo a mano"
+},
+{
+"slug": "Wild_Protector",
+"name": "Wild Protector",
+"cost": null,
+"cat": "companion",
+"icon": "/icons/Wild_Protector.webp",
+"note": "Coste no publicado en poe2db: ajústalo a mano"
+},
+{
+"slug": "Wind_Dancer",
+"name": "Wind Dancer",
+"cost": 30,
+"cat": "buff",
+"icon": "/icons/Wind_Dancer.webp",
+"note": null
+},
+{
+"slug": "Withering_Presence",
+"name": "Withering Presence",
+"cost": 30,
+"cat": "buff",
+"icon": "/icons/Withering_Presence.webp",
+"note": null
+},
+{
+"slug": "Wolf_Pack",
+"name": "Wolf Pack",
+"cost": 60,
+"cat": "companion",
+"icon": "/icons/Wolf_Pack.webp",
+"note": null
+}
+]
