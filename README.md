@@ -36,7 +36,7 @@ docker compose up -d --build
 
 ## CI/CD
 
-- **CI**: GitHub Actions (`.github/workflows/ci.yml`) ejecuta `npm ci`, `npm run typecheck` y `npm run build` en cada push a `master` y en cada pull request.
+- **CI**: GitHub Actions (`.github/workflows/ci.yml`) ejecuta `npm ci`, `npm run typecheck` y `npm run build` en cada push a `master` y en cada pull request; el resultado se ve en la pestaña Actions del repositorio.
 - **CD**: en el homelab, el contenedor `poe-deployer` (`deploy/docker-compose.yml` + `scripts/deploy-watch.sh`) consulta `origin/master` cada 5 s; cuando hay un commit nuevo hace `git reset --hard`, `docker compose up -d --build --wait` y, si el build falla o el contenedor no queda sano, revierte al commit anterior. Logs: `docker logs -f poe-deployer`.
 
 ```bash
