@@ -1,9 +1,10 @@
-import { useMemo } from 'react';
-import type { Dispatch, SetStateAction } from 'react';
+import { useMemo, useState } from 'react';
+import type { Dispatch, InputHTMLAttributes, SetStateAction } from 'react';
 import skillsJson from '../data/spiritSkills.json';
 import type { BuildState, Efficiency, SkillCat, SkillRow, SpiritSkill, SpiritSources } from '../lib/types';
 import { companionLimit, fmtSpirit, totals, uid } from '../lib/spirit';
 import { exampleState } from '../lib/storage';
+import { PobImport } from './PobImport';
 
 const SKILLS = skillsJson as SpiritSkill[];
 
@@ -16,7 +17,9 @@ const CAT_LABEL: Record<SkillCat, string> = {
 };
 const CAT_ORDER: SkillCat[] = ['companion', 'herald', 'minion', 'meta', 'buff'];
 
-const SOURCE_FIELDS: { key: keyof SpiritSources; label: string; title: string }[] = [
+type FlatSourceKey = Exclude<keyof SpiritSources, 'inc'>;
+
+const SOURCE_FIELDS: { key: FlatSourceKey; label: string; title: string }[] = [
   { key: 'campaign', label: 'Campaña', title: 'Spirit base de la campaña (100 por defecto)' },
   { key: 'armour', label: 'Pecho', title: 'Spirit en armadura de cuerpo' },
   { key: 'amulet', label: 'Amuleto', title: 'Spirit en amuleto' },
@@ -34,6 +37,37 @@ function clampInt(raw: string, min: number, max: number): number {
   return Math.max(min, Math.min(max, n));
 }
 
+type DraftNumberProps = {
+  value: number;
+  min: number;
+  max: number;
+  integer?: boolean;
+  onCommit: (n: number) => void;
+} & Omit<InputHTMLAttributes<HTMLInputElement>, 'value' | 'onChange' | 'min' | 'max' | 'type'>;
+
+// allows intermediate states ("-", "12.") while typing signed values
+function DraftNumber({ value, min, max, integer, onCommit, ...rest }: DraftNumberProps) {
+  const [draft, setDraft] = useState<string | null>(null);
+  return (
+    <input
+      {...rest}
+      type="number"
+      min={min}
+      max={max}
+      value={draft ?? String(value)}
+      onChange={(e) => {
+        const raw = e.target.value;
+        setDraft(raw);
+        const n = Number(raw);
+        if (raw.trim() === '' || !Number.isFinite(n)) return;
+        const clamped = Math.max(min, Math.min(max, integer ? Math.round(n) : Math.round(n * 100) / 100));
+        if (clamped !== value) onCommit(clamped);
+      }}
+      onBlur={() => setDraft(null)}
+    />
+  );
+}
+
 type Props = {
   state: BuildState;
   setState: Dispatch<SetStateAction<BuildState>>;
@@ -43,6 +77,7 @@ export default function SpiritPanel({ state, setState }: Props) {
   const { sources, efficiency } = state;
   const { max, reserved, remaining, perRow } = useMemo(() => totals(state), [state]);
   const limit = useMemo(() => companionLimit(state), [state]);
+  const [pobOpen, setPobOpen] = useState(false);
 
   const over = remaining < -0.049;
   const overBy = Math.max(0, -remaining);
@@ -54,9 +89,13 @@ export default function SpiritPanel({ state, setState }: Props) {
   const barBasis = over ? reserved : Math.max(max, 1e-9);
   const freePct = over ? 0 : Math.max(0, remaining) / barBasis * 100;
 
-  function setSource(key: keyof SpiritSources, raw: string) {
+  function setSource(key: FlatSourceKey, raw: string) {
     const value = clampInt(raw, 0, 999);
     setState((prev) => ({ ...prev, sources: { ...prev.sources, [key]: value } }));
+  }
+
+  function setInc(n: number) {
+    setState((prev) => ({ ...prev, sources: { ...prev.sources, inc: n } }));
   }
 
   function setEff(patch: Partial<Efficiency>) {
@@ -115,6 +154,15 @@ export default function SpiritPanel({ state, setState }: Props) {
           Presupuesto de Spirit
         </h2>
         <div className="panel-actions">
+          <button
+            type="button"
+            className={'btn-ghost' + (pobOpen ? ' on' : '')}
+            aria-expanded={pobOpen}
+            onClick={() => setPobOpen((v) => !v)}
+            title="Importa tu build de Path of Building 2: rellena fuentes de Spirit, eficiencias y reservas"
+          >
+            Importar PoB
+          </button>
           <button type="button" className="btn-ghost" onClick={loadExample} title="Carga un zoo de ejemplo: 3 bestias, 160 de Spirit, Idolatría y Easy Going">
             Ejemplo
           </button>
@@ -125,6 +173,8 @@ export default function SpiritPanel({ state, setState }: Props) {
           )}
         </div>
       </div>
+
+      {pobOpen && <PobImport onApply={(st) => setState(st)} onClose={() => setPobOpen(false)} />}
 
       <div className="stats3">
         <div className="stat">
@@ -184,6 +234,10 @@ export default function SpiritPanel({ state, setState }: Props) {
               />
             </label>
           ))}
+          <label className="source" title="Spirit aumentado total: % increased/reduced de árbol y objetos, aplicado a todo el pool">
+            <span>Inc. %</span>
+            <DraftNumber min={-100} max={1000} step={1} value={sources.inc} onCommit={setInc} />
+          </label>
         </div>
       </div>
 
@@ -223,26 +277,26 @@ export default function SpiritPanel({ state, setState }: Props) {
             <b>Easy Going</b>
             <span>+25% eficiencia companions</span>
           </button>
-          <label className="extra-inc" title="Eficiencia aumentada extra para skills companion (p. ej. +8% Idol of Ralakesh en yelmo, +15% Idol of Grold en cetro)">
+          <label className="extra-inc" title="Eficiencia aumentada extra para skills companion (p. ej. +8% Idol of Ralakesh en yelmo, +15% Idol of Grold en cetro). Admite negativos">
             <span>Companions +</span>
-            <input
-              type="number"
-              min={0}
+            <DraftNumber
+              min={-100}
               max={300}
+              integer
               value={efficiency.companionInc}
-              onChange={(e) => setEff({ companionInc: clampInt(e.target.value, 0, 300) })}
+              onCommit={(n) => setEff({ companionInc: n })}
               aria-label="Eficiencia aumentada extra para companions"
             />
             <span>%</span>
           </label>
-          <label className="extra-inc" title="Eficiencia aumentada extra para el resto de skills (p. ej. +8% Idol of Ralakesh)">
+          <label className="extra-inc" title="Eficiencia aumentada extra para el resto de skills (p. ej. +8% Idol of Ralakesh). Admite negativos">
             <span>Otras +</span>
-            <input
-              type="number"
-              min={0}
+            <DraftNumber
+              min={-100}
               max={300}
+              integer
               value={efficiency.nonCompanionInc}
-              onChange={(e) => setEff({ nonCompanionInc: clampInt(e.target.value, 0, 300) })}
+              onCommit={(n) => setEff({ nonCompanionInc: n })}
               aria-label="Eficiencia aumentada extra para el resto de skills"
             />
             <span>%</span>
@@ -411,9 +465,10 @@ export default function SpiritPanel({ state, setState }: Props) {
         <summary>¿Cómo se calcula?</summary>
         <p>
           Skills: reserva efectiva = base ÷ (1 + % de eficiencia aumentada) ÷ más/menos. Las bestias de Tame Beast reservan un % de tu
-          Spirit máximo, así que subir el pool encarece cada bestia. Idolatría da +2% de eficiencia por ídolo equipado; Easy Going +25% a
-          skills companion; Trusted Kinship divide los companions entre 1.3 y multiplica el resto por 1.25. Los costes salen de poe2db
-          (1.0); los companions sin coste publicado se editan a mano en su fila.
+          Spirit máximo, así que subir el pool encarece cada bestia. El Spirit máximo es (base × (1 + Inc.% / 100)) redondeado. Idolatría da
+          +2% de eficiencia por ídolo equipado; Easy Going +25% a skills companion; Trusted Kinship divide los companions entre 1.3 y
+          multiplica el resto por 1.25. Los costes salen de poe2db (1.0); los companions sin coste publicado se editan a mano en su fila.
+          «Importar PoB» lee tu build de Path of Building 2 (.pob o código de export) y rellena todo esto automáticamente.
         </p>
       </details>
     </section>
