@@ -4,7 +4,7 @@ Planificador de Spirit y evaluador de bestias domesticables (Tame Beast) para Pa
 
 ## Qué hace
 
-- **Calculadora de Spirit**: pool máximo (campaña, pecho, amuleto, cetro, otros), reserva de cada bestia (`% del Spirit máximo`) y de skills, eficiencia de reserva (Idolatría, Easy Going, Trusted Kinship, incrementos a companions y a otras skills), límite de companions (1 por defecto; 2 con Trusted Kinship o Yriel's Fostering; ilimitado con Sylvan's Effigy) y estado de presupuesto (restante o te pasas por).
+- **Calculadora de Spirit**: pool máximo (100 de campaña por defecto; el resto lo rellena la importación de PoB), reserva de cada bestia (`% del Spirit máximo`) y de skills, eficiencia de reserva (Idolatría, Easy Going, Trusted Kinship, incrementos a companions y a otras skills), límite de companions (1 por defecto; 2 con Trusted Kinship o Yriel's Fostering; ilimitado con Sylvan's Effigy) y estado de presupuesto (restante o te pasas por).
 - **Evaluador de bestias**: 262 bestias con Damage% y Life% (poe2db 1.0), ratio de stats por cada 1% de Spirit, coste real con tu build, mods que conserva el monstruo (hasta 4) y veredicto combinado sobre 10. Filtro por las bestias recomendadas por la guía Companion Spirit Walker de Maxroll. Cada bestia muestra **dónde aparece** (zona de campaña con acto y nivel, pisos de prueba, mapas y jefes); la búsqueda también filtra por zona.
 - Persistencia en `localStorage`. Toda la lógica de cálculo (`src/lib/`) es TypeScript puro, reutilizable para una futura overlay con OCR.
 

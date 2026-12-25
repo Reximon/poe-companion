@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react';
 import type { Dispatch, InputHTMLAttributes, SetStateAction } from 'react';
 import skillsJson from '../data/spiritSkills.json';
-import type { BuildState, Efficiency, SkillCat, SkillRow, SpiritSkill, SpiritSources } from '../lib/types';
+import type { BuildState, Efficiency, SkillCat, SkillRow, SpiritSkill } from '../lib/types';
 import { companionLimit, fmtSpirit, totals, uid } from '../lib/spirit';
 import { exampleState } from '../lib/storage';
 import { PobImport } from './PobImport';
@@ -16,16 +16,6 @@ const CAT_LABEL: Record<SkillCat, string> = {
   buff: 'Buffs y auras',
 };
 const CAT_ORDER: SkillCat[] = ['companion', 'herald', 'minion', 'meta', 'buff'];
-
-type FlatSourceKey = Exclude<keyof SpiritSources, 'inc'>;
-
-const SOURCE_FIELDS: { key: FlatSourceKey; label: string; title: string }[] = [
-  { key: 'campaign', label: 'Campaña', title: 'Spirit base de la campaña (100 por defecto)' },
-  { key: 'armour', label: 'Pecho', title: 'Spirit en armadura de cuerpo' },
-  { key: 'amulet', label: 'Amuleto', title: 'Spirit en amuleto' },
-  { key: 'sceptre', label: 'Cetro', title: 'Spirit en cetro / focus' },
-  { key: 'other', label: 'Otros', title: 'Otras fuentes: escudo, anillos, pasivas…' },
-];
 
 const PALETTE = ['#6fe3f2', '#a78bfa', '#f0abfc', '#fbbf24', '#fb7185', '#a3e635', '#60a5fa', '#fb923c', '#34d399', '#e879f9', '#facc15', '#f87171'];
 
@@ -74,7 +64,7 @@ type Props = {
 };
 
 export default function SpiritPanel({ state, setState }: Props) {
-  const { sources, efficiency } = state;
+  const { efficiency } = state;
   const { max, reserved, remaining, perRow } = useMemo(() => totals(state), [state]);
   const limit = useMemo(() => companionLimit(state), [state]);
   const [pobOpen, setPobOpen] = useState(false);
@@ -88,15 +78,6 @@ export default function SpiritPanel({ state, setState }: Props) {
 
   const barBasis = over ? reserved : Math.max(max, 1e-9);
   const freePct = over ? 0 : Math.max(0, remaining) / barBasis * 100;
-
-  function setSource(key: FlatSourceKey, raw: string) {
-    const value = clampInt(raw, 0, 999);
-    setState((prev) => ({ ...prev, sources: { ...prev.sources, [key]: value } }));
-  }
-
-  function setInc(n: number) {
-    setState((prev) => ({ ...prev, sources: { ...prev.sources, inc: n } }));
-  }
 
   function setEff(patch: Partial<Efficiency>) {
     setState((prev) => ({ ...prev, efficiency: { ...prev.efficiency, ...patch } }));
@@ -167,7 +148,7 @@ export default function SpiritPanel({ state, setState }: Props) {
             Ejemplo
           </button>
           {state.rows.length > 0 && (
-            <button type="button" className="btn-ghost" onClick={clearRows} title="Quita todas las reservas (mantiene fuentes y eficiencia)">
+            <button type="button" className="btn-ghost" onClick={clearRows} title="Quita todas las reservas (mantiene la eficiencia)">
               Vaciar
             </button>
           )}
@@ -213,32 +194,6 @@ export default function SpiritPanel({ state, setState }: Props) {
         })}
         {freePct > 0 && <span className="seg seg-free" style={{ width: `${freePct}%` }} />}
         {enabledRows.length === 0 && <span className="seg seg-free" style={{ width: '100%' }} />}
-      </div>
-
-      <div className="subblock">
-        <div className="subblock-title">
-          <span>Fuentes de Spirit</span>
-          <span className="sub-extra">total {fmtSpirit(max)}</span>
-        </div>
-        <div className="sources">
-          {SOURCE_FIELDS.map((f) => (
-            <label key={f.key} className="source" title={f.title}>
-              <span>{f.label}</span>
-              <input
-                type="number"
-                min={0}
-                max={999}
-                step={5}
-                value={sources[f.key]}
-                onChange={(e) => setSource(f.key, e.target.value)}
-              />
-            </label>
-          ))}
-          <label className="source" title="Spirit aumentado total: % increased/reduced de árbol y objetos, aplicado a todo el pool">
-            <span>Inc. %</span>
-            <DraftNumber min={-100} max={1000} step={1} value={sources.inc} onCommit={setInc} />
-          </label>
-        </div>
       </div>
 
       <div className="subblock">
