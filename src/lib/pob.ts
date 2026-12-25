@@ -14,13 +14,37 @@ function norm(s: string): string {
   return s.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
 }
 
+const NAME_STOP_WORDS = new Set(['the', 'of', 'a', 'an']);
 const BEAST_BY_SLUG = new Map(BEASTS.map((b) => [b.slug, b]));
 const BEAST_BY_NAME = new Map(BEASTS.map((b) => [norm(b.name), b]));
+const BEAST_WORDS = BEASTS.map((b) => ({ beast: b, words: norm(b.name).split(' ').filter((w) => !NAME_STOP_WORDS.has(w)) }));
 const SKILL_BY_SLUG = new Map(SKILLS.map((s) => [s.slug, s]));
 const SKILL_BY_NAME = new Map(SKILLS.map((s) => [norm(s.name), s]));
 
 const POB_BEATS: Record<string, string[]> = {};
 for (const [id, slug] of Object.entries(POB_BEASTS)) (POB_BEATS[slug] ??= []).push(id);
+
+// Resolves shortened or slightly different companion labels ("Eridon" → "Eridon, Champion of Sand")
+// only when the words uniquely identify one catalog beast. With `prefixOnly` (gems without the
+// "Companion:" prefix) the label must be a word-aligned prefix of the beast name or vice versa,
+// so plain skill names such as "Comet" never land on a beast like "Verisium Comet-Spawn".
+function fuzzyBeastByName(nm: string, prefixOnly = false): Beast | null {
+  const q = norm(nm).split(' ').filter((w) => w !== '' && !NAME_STOP_WORDS.has(w));
+  if (q.length === 0) return null;
+  const hits: Beast[] = [];
+  for (const { beast, words } of BEAST_WORDS) {
+    let ok: boolean;
+    if (prefixOnly) {
+      const short = q.length <= words.length ? q : words;
+      const long = q.length <= words.length ? words : q;
+      ok = short.every((w, i) => long[i] === w);
+    } else {
+      ok = q.every((w) => words.includes(w)) || words.every((w) => q.includes(w));
+    }
+    if (ok) hits.push(beast);
+  }
+  return hits.length === 1 ? hits[0] : null;
+}
 
 export class PobError extends Error {
   constructor(message: string) {
@@ -899,7 +923,7 @@ export async function importPob(raw: string): Promise<PobImportResult> {
     }
     const nm = norm(gem.nameSpec.replace(/^(?:Tamed Companion|Companion)\s*:?\s*/i, ''));
     if (nm) {
-      const b = BEAST_BY_NAME.get(nm);
+      const b = BEAST_BY_NAME.get(nm) ?? fuzzyBeastByName(nm);
       if (b) {
         consumeSlug(b.slug, '');
         return b;
@@ -914,6 +938,16 @@ export async function importPob(raw: string): Promise<PobImportResult> {
       }
     }
     return null;
+  };
+  const pushBeastRow = (beast: Beast, enabled: boolean) => {
+    const existing = beastRowsBySlug.get(beast.slug);
+    if (existing) {
+      if (enabled && !existing.enabled) existing.enabled = true;
+      return;
+    }
+    const row: BeastRow = { uid: uid(), kind: 'beast', slug: beast.slug, name: beast.name, pct: beast.pct, enabled };
+    beastRowsBySlug.set(beast.slug, row);
+    rows.push(row);
   };
   const pushSkillRow = (sk: SpiritSkill, enabled: boolean) => {
     const existing = skillRowsBySlug.get(sk.slug);
@@ -961,14 +995,7 @@ export async function importPob(raw: string): Promise<PobImportResult> {
       if (isBeastGem) {
         const beast = resolveBeast(gem);
         if (beast) {
-          const existing = beastRowsBySlug.get(beast.slug);
-          if (existing) {
-            if (enabled && !existing.enabled) existing.enabled = true;
-          } else {
-            const row: BeastRow = { uid: uid(), kind: 'beast', slug: beast.slug, name: beast.name, pct: beast.pct, enabled };
-            beastRowsBySlug.set(beast.slug, row);
-            rows.push(row);
-          }
+          pushBeastRow(beast, enabled);
         } else {
           const fallback = SKILL_BY_SLUG.get('Summon_Companion');
           const rawLabel = ns.replace(/^(?:Tamed Companion|Companion)\s*:?\s*/i, '').trim();
@@ -978,7 +1005,12 @@ export async function importPob(raw: string): Promise<PobImportResult> {
         continue;
       }
       const sk = SKILL_BY_NAME.get(norm(ns));
-      if (sk) pushSkillRow(sk, enabled);
+      if (sk) {
+        pushSkillRow(sk, enabled);
+        continue;
+      }
+      const namedBeast = BEAST_BY_NAME.get(norm(ns)) ?? fuzzyBeastByName(ns, true);
+      if (namedBeast) pushBeastRow(namedBeast, enabled);
     }
   }
 
