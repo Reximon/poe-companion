@@ -222,51 +222,62 @@ export default function BeastsPanel({ state, setState }: Props) {
               const tier = verdictTier(st.score, 5);
               const zs = zoneSummary(SPAWNS[b.slug]);
               return (
-                <button
-                  key={b.slug}
-                  type="button"
-                  role="option"
-                  aria-selected={b.slug === beast.slug}
-                  className={'beast-row' + (b.slug === beast.slug ? ' sel' : '')}
-                  onClick={() => pick(b.slug)}
-                >
-                  <span className="br-top">
-                    <span className="br-name">{b.name}</span>
-                    {pinned && (
-                      <span className="tag guide" title={GUIDE_PICKS[b.slug]}>
-                        Guía
+                <div key={b.slug} className="beast-item">
+                  <button
+                    type="button"
+                    role="option"
+                    aria-selected={b.slug === beast.slug}
+                    className={'beast-row' + (b.slug === beast.slug ? ' sel' : '')}
+                    onClick={() => pick(b.slug)}
+                  >
+                    <span className="br-top">
+                      <span className="br-name">{b.name}</span>
+                      {pinned && (
+                        <span className="tag guide" title={GUIDE_PICKS[b.slug]}>
+                          Guía
+                        </span>
+                      )}
+                      {inB && (
+                        <span className="tag inbuild" title="Ya está en tu build">
+                          En build
+                        </span>
+                      )}
+                    </span>
+                    <span className="br-stats">
+                      <span className="s pct" title="Reserva: % de tu Spirit máximo">
+                        {b.pct}%
                       </span>
-                    )}
-                    {inB && (
-                      <span className="tag inbuild" title="Ya está en tu build">
-                        En build
+                      <span className="s cost" title="Coste en tu build con tu pool y tu eficiencia">
+                        {fmtSpirit(c.effective)} sp
                       </span>
-                    )}
-                  </span>
-                  <span className="br-stats">
-                    <span className="s pct" title="Reserva: % de tu Spirit máximo">
-                      {b.pct}%
+                      <span className="s">
+                        <i>Daño</i>
+                        {b.dmg}%
+                      </span>
+                      <span className="s">
+                        <i>Vida</i>
+                        {b.life}%
+                      </span>
+                      <span
+                        className={`s ratio r-${tier}`}
+                        title={`${st.label}: ${st.ratio.toFixed(1)} de stats por cada 1% de spirit`}
+                      >
+                        {st.ratio.toFixed(1)}
+                      </span>
                     </span>
-                    <span className="s cost" title="Coste en tu build con tu pool y tu eficiencia">
-                      {fmtSpirit(c.effective)} sp
-                    </span>
-                    <span className="s">
-                      <i>Daño</i>
-                      {b.dmg}%
-                    </span>
-                    <span className="s">
-                      <i>Vida</i>
-                      {b.life}%
-                    </span>
-                    <span
-                      className={`s ratio r-${tier}`}
-                      title={`${st.label}: ${st.ratio.toFixed(1)} de stats por cada 1% de spirit`}
-                    >
-                      {st.ratio.toFixed(1)}
-                    </span>
-                  </span>
-                  <span className={'br-spawn' + (zs.none ? ' none' : '')}>{zs.text}</span>
-                </button>
+                    <span className={'br-spawn' + (zs.none ? ' none' : '')}>{zs.text}</span>
+                  </button>
+                  <button
+                    type="button"
+                    className={'br-add' + (inB ? ' in' : '')}
+                    disabled={inB}
+                    title={inB ? 'Ya está en tu build' : 'Añadir al build'}
+                    aria-label={inB ? `${b.name} ya está en tu build` : `Añadir ${b.name} al build`}
+                    onClick={() => addBeast(b)}
+                  >
+                    {inB ? '✓' : '+'}
+                  </button>
+                </div>
               );
             })}
           </div>
@@ -293,21 +304,6 @@ export default function BeastsPanel({ state, setState }: Props) {
               {ov.label}
             </span>
           </header>
-
-          <div className="detail-stats">
-            <div>
-              <span>Daño</span>
-              <b>{beast.dmg}%</b>
-            </div>
-            <div>
-              <span>Vida</span>
-              <b>{beast.life}%</b>
-            </div>
-            <div>
-              <span>Reserva</span>
-              <b>{beast.pct}%</b>
-            </div>
-          </div>
 
           <div className="cost-box">
             <div className="cost-main">
