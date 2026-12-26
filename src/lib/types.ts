@@ -1,6 +1,6 @@
 export type MoveTier = 'very_slow' | 'slow' | 'medium' | 'fast' | 'very_fast';
 
-export type TameStatus = 'yes' | 'summoned' | 'non_beast';
+export type TameStatus = 'yes' | 'summoned' | 'non_beast' | 'boss' | 'unverified';
 
 export type Beast = {
   slug: string;
