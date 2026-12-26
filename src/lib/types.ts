@@ -1,5 +1,7 @@
 export type MoveTier = 'very_slow' | 'slow' | 'medium' | 'fast' | 'very_fast';
 
+export type TameStatus = 'yes' | 'summoned' | 'non_beast';
+
 export type Beast = {
   slug: string;
   name: string;
@@ -7,6 +9,7 @@ export type Beast = {
   life: number;
   pct: number;
   move: MoveTier;
+  tame: TameStatus;
 };
 
 export type SkillCat = 'companion' | 'herald' | 'meta' | 'minion' | 'buff';
