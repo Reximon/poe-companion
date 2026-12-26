@@ -46,10 +46,15 @@ const moveTitle = (b: Beast) => `Velocidad de movimiento: ${MOVE_LABEL[b.move]} 
 const TAME_SHORT: Record<Exclude<TameStatus, 'yes'>, string> = {
   summoned: 'No domesticable: compañero invocado con una skill o tótem (variante IsSummoned en poe2db), no hay bestia salvaje que domesticar',
   non_beast: 'No domesticable: su variante no tiene la categoría Beast (tag beast en poe2db), así que Tame Beast no puede apuntarle',
+  boss: 'No domesticable: jefe único que la lista de bestias únicas de poe2db marca como untameable',
+  unverified: 'Domesticación sin confirmar: la lista de bestias únicas de poe2db marca su domesticación como pendiente de verificar',
 };
 const TAME_LONG: Record<Exclude<TameStatus, 'yes'>, string> = {
   summoned: 'Es un compañero que se invoca con una skill o tótem; no hay versión salvaje a la que lanzar Tame Beast.',
   non_beast: 'Su variante no tiene la categoría Beast, y Tame Beast solo puede apuntar a monstruos con esa categoría.',
+  boss: 'Es un jefe único que no se puede domesticar: la lista de bestias únicas de poe2db lo marca como untameable, así que no hay versión que capturar con Tame Beast.',
+  unverified:
+    'La lista de bestias únicas de poe2db marca su domesticación como pendiente de verificar (sin datos de esbirro domesticado), así que no se puede dar por domesticable.',
 };
 const TAMEABLE_COUNT = BEASTS.filter((b) => b.tame === 'yes').length;
 
@@ -272,7 +277,7 @@ export default function BeastsPanel({ state, setState }: Props) {
               className={'chip chip-filter' + (onlyTame ? ' on' : '')}
               aria-pressed={onlyTame}
               onClick={() => setOnlyTame((v) => !v)}
-              title={`Solo bestias que se pueden domesticar con Tame Beast (${TAMEABLE_COUNT} de ${BEASTS.length}): variante con categoría Beast que no es un compañero invocado`}
+              title={`Solo bestias que se pueden domesticar con Tame Beast (${TAMEABLE_COUNT} de ${BEASTS.length}): variante con categoría Beast que no es un compañero invocado ni un jefe no domesticable`}
             >
               Domesticables
             </button>
@@ -329,8 +334,8 @@ export default function BeastsPanel({ state, setState }: Props) {
                     <span className="br-top">
                       <span className="br-name">{b.name}</span>
                       {b.tame !== 'yes' && (
-                        <span className="tag notame" title={TAME_SHORT[b.tame]}>
-                          No domesticable
+                        <span className={'tag ' + (b.tame === 'unverified' ? 'unverified' : 'notame')} title={TAME_SHORT[b.tame]}>
+                          {b.tame === 'unverified' ? 'Sin confirmar' : 'No domesticable'}
                         </span>
                       )}
                       {pinned && (
@@ -436,8 +441,8 @@ export default function BeastsPanel({ state, setState }: Props) {
           </div>
 
           {beast.tame !== 'yes' && (
-            <p className="notame-box">
-              <b>No domesticable con Tame Beast.</b> {TAME_LONG[beast.tame]}
+            <p className={'notame-box' + (beast.tame === 'unverified' ? ' unverified' : '')}>
+              <b>{beast.tame === 'unverified' ? 'Domesticación sin confirmar.' : 'No domesticable con Tame Beast.'}</b> {TAME_LONG[beast.tame]}
             </p>
           )}
 
@@ -580,7 +585,8 @@ export default function BeastsPanel({ state, setState }: Props) {
       <p className="foot-note">
         Stats: Damage% y Life% del monstruo según poe2db (1.0) · velocidad de movimiento: tags del monstruo en poe2db (very_slow_movement,
         slow_movement, medium_movement, fast_movement, very_fast_movement; si tiene varios se usa el más alto) · domesticables: variante con
-        categoría Beast (tag beast) que no es un compañero invocado (sin IsSummoned), {TAMEABLE_COUNT} de {BEASTS.length} · reserva: % de tu
+        categoría Beast (tag beast) que no es un compañero invocado (sin IsSummoned) ni un jefe marcado como untameable o pendiente de verificar
+        en la wiki de poe2db, {TAMEABLE_COUNT} de {BEASTS.length} · reserva: % de tu
         Spirit máximo · pesos de mods: guía Companion Spirit Walker de Maxroll (Haste &gt; Physical Damage &gt; Energy Shield &gt; Heals Allies
         &gt; Hinder; extras: shocks, breaks armour, stuns, chaos/lightning, crits). Los mods son los que un monstruo raro puede conservar al
         domesticarlo con Tame Beast. Zonas: tablas de área y jefes de poe2db, campo Area de cada monstruo y spawnLocation de PoB2

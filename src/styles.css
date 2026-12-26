@@ -1022,6 +1022,12 @@ button {
   color: #ff9d9d;
 }
 
+.tag.unverified {
+  border-color: rgba(255, 210, 122, 0.45);
+  background: rgba(255, 210, 122, 0.1);
+  color: #ffd27a;
+}
+
 .br-stats {
   display: flex;
   align-items: center;
@@ -1416,6 +1422,16 @@ button {
 
 .notame-box b {
   color: #ff9d9d;
+}
+
+.notame-box.unverified {
+  border-color: rgba(255, 210, 122, 0.4);
+  background: rgba(255, 210, 122, 0.08);
+  color: #ffe0a3;
+}
+
+.notame-box.unverified b {
+  color: #ffd27a;
 }
 
 .spawn-head {
