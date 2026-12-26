@@ -16,7 +16,7 @@ import {
 } from '../lib/scoring';
 import type { ModGroup } from '../lib/scoring';
 import { fmtSpirit, reserve, totals, uid } from '../lib/spirit';
-import type { Beast, BeastRow, BeastSpawn, BuildState, SpawnZone } from '../lib/types';
+import type { Beast, BeastRow, BeastSpawn, BuildState, MoveTier, SpawnZone } from '../lib/types';
 
 const BEASTS = beastsJson as Beast[];
 const SPAWNS = beastSpawnsJson as Record<string, BeastSpawn>;
@@ -24,6 +24,23 @@ const GROUPS: ModGroup[] = ['aura', 'offense', 'defense'];
 const CORE_MIN_WEIGHT = 2;
 const DEFAULT_SLUG = BEASTS.some((b) => b.slug === 'Mighty_Silverfist') ? 'Mighty_Silverfist' : BEASTS[0].slug;
 const BEAST_ICON = '/icons/Tame_Beast.webp';
+
+const MOVE_LABEL: Record<MoveTier, string> = {
+  very_slow: 'Muy lenta',
+  slow: 'Lenta',
+  medium: 'Normal',
+  fast: 'Rápida',
+  very_fast: 'Muy rápida',
+};
+const MOVE_TAG: Record<MoveTier, string> = {
+  very_slow: 'very_slow_movement',
+  slow: 'slow_movement',
+  medium: 'medium_movement',
+  fast: 'fast_movement',
+  very_fast: 'very_fast_movement',
+};
+const MOVE_RANK: Record<MoveTier, number> = { very_slow: 1, slow: 2, medium: 3, fast: 4, very_fast: 5 };
+const moveTitle = (b: Beast) => `Velocidad de movimiento: ${MOVE_LABEL[b.move]} · tag ${MOVE_TAG[b.move]} (poe2db)`;
 
 const CORE_MODS = BEAST_MODS.filter((m) => m.weight >= CORE_MIN_WEIGHT);
 const EXTRA_MODS = BEAST_MODS.filter((m) => m.weight < CORE_MIN_WEIGHT);
@@ -85,12 +102,13 @@ const ZONE_SEARCH = new Map<string, string>(
   ]),
 );
 
-type SortKey = 'value' | 'cost' | 'dmg' | 'life' | 'name';
+type SortKey = 'value' | 'cost' | 'dmg' | 'life' | 'move' | 'name';
 const SORTS: { key: SortKey; label: string; title: string }[] = [
   { key: 'value', label: 'Mejor valor', title: 'Ordena por (daño + vida) ÷ % de spirit: más stats por cada 1% de Spirit' },
   { key: 'cost', label: 'Menor reserva', title: 'Ordena por % de Spirit reservado, de menos a más' },
   { key: 'dmg', label: 'Más daño', title: 'Ordena por Damage% del monstruo' },
   { key: 'life', label: 'Más vida', title: 'Ordena por Life% del monstruo' },
+  { key: 'move', label: 'Más rápida', title: 'Ordena por velocidad de movimiento según los tags del monstruo en poe2db, de muy rápida a muy lenta' },
   { key: 'name', label: 'Nombre A–Z', title: 'Orden alfabético' },
 ];
 
@@ -99,6 +117,7 @@ const COMPARE: Record<SortKey, (a: Beast, b: Beast) => number> = {
   cost: (a, b) => a.pct - b.pct || statsRatio(b) - statsRatio(a) || a.name.localeCompare(b.name),
   dmg: (a, b) => b.dmg - a.dmg || b.life - a.life || a.name.localeCompare(b.name),
   life: (a, b) => b.life - a.life || b.dmg - a.dmg || a.name.localeCompare(b.name),
+  move: (a, b) => MOVE_RANK[b.move] - MOVE_RANK[a.move] || statsRatio(b) - statsRatio(a) || a.name.localeCompare(b.name),
   name: (a, b) => a.name.localeCompare(b.name),
 };
 
@@ -265,7 +284,13 @@ export default function BeastsPanel({ state, setState }: Props) {
                         {st.ratio.toFixed(1)}
                       </span>
                     </span>
-                    <span className={'br-spawn' + (zs.none ? ' none' : '')}>{zs.text}</span>
+                    <span className="br-foot">
+                      <span className={'br-spawn' + (zs.none ? ' none' : '')}>{zs.text}</span>
+                      <span className={`s mv mv-${b.move}`} title={moveTitle(b)}>
+                        <i>Vel.</i>
+                        {MOVE_LABEL[b.move]}
+                      </span>
+                    </span>
                   </button>
                   <button
                     type="button"
@@ -389,6 +414,19 @@ export default function BeastsPanel({ state, setState }: Props) {
             </p>
           </div>
 
+          <div className="mv-box">
+            <div className="q-row">
+              <span>Velocidad de movimiento</span>
+              <span className="q-val">
+                <b className={`mv-text mv-${beast.move}`}>{MOVE_LABEL[beast.move]}</b>
+              </span>
+            </div>
+            <div className="q-bar">
+              <span className={`fill mv-${beast.move}`} style={{ width: `${(MOVE_RANK[beast.move] / 5) * 100}%` }} />
+            </div>
+            <p className="hint">Según el tag {MOVE_TAG[beast.move]} del monstruo en poe2db.</p>
+          </div>
+
           <div className="mods">
             <div className="mods-head">
               <span className="mods-title">
@@ -452,11 +490,12 @@ export default function BeastsPanel({ state, setState }: Props) {
       </div>
 
       <p className="foot-note">
-        Stats: Damage% y Life% del monstruo según poe2db (1.0) · reserva: % de tu Spirit máximo · pesos de mods: guía Companion Spirit
-        Walker de Maxroll (Haste &gt; Physical Damage &gt; Energy Shield &gt; Heals Allies &gt; Hinder; extras: shocks, breaks armour, stuns,
-        chaos/lightning, crits). Los mods son los que un monstruo raro puede conservar al domesticarlo con Tame Beast. Zonas: tablas de
-        área y jefes de poe2db, campo Area de cada monstruo y spawnLocation de PoB2 (Spectres.lua); «sin zona fija» = compañeros
-        invocados o mobs de liga/mapa aleatorio.
+        Stats: Damage% y Life% del monstruo según poe2db (1.0) · velocidad de movimiento: tags del monstruo en poe2db (very_slow_movement,
+        slow_movement, medium_movement, fast_movement, very_fast_movement; si tiene varios se usa el más alto) · reserva: % de tu Spirit máximo ·
+        pesos de mods: guía Companion Spirit Walker de Maxroll (Haste &gt; Physical Damage &gt; Energy Shield &gt; Heals Allies &gt; Hinder;
+        extras: shocks, breaks armour, stuns, chaos/lightning, crits). Los mods son los que un monstruo raro puede conservar al domesticarlo con
+        Tame Beast. Zonas: tablas de área y jefes de poe2db, campo Area de cada monstruo y spawnLocation de PoB2 (Spectres.lua); «sin zona fija»
+        = compañeros invocados o mobs de liga/mapa aleatorio.
       </p>
     </section>
   );

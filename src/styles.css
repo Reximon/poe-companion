@@ -1077,7 +1077,55 @@ button {
   color: #ff8b8b;
 }
 
+/* velocidad de movimiento (tags de poe2db) */
+.mv-very_slow {
+  color: #ff8b8b;
+}
+.mv-slow {
+  color: #f0a868;
+}
+.mv-medium {
+  color: #b9b5aa;
+}
+.mv-fast {
+  color: #8fe3a8;
+}
+.mv-very_fast {
+  color: #f3d792;
+}
+
+.s.mv {
+  flex: none;
+  height: 17px;
+  font-weight: 600;
+}
+
+.s.mv-very_slow {
+  background: rgba(255, 139, 139, 0.12);
+}
+.s.mv-slow {
+  background: rgba(240, 168, 104, 0.12);
+}
+.s.mv-medium {
+  background: rgba(185, 181, 170, 0.1);
+}
+.s.mv-fast {
+  background: rgba(143, 227, 168, 0.11);
+}
+.s.mv-very_fast {
+  background: rgba(243, 215, 146, 0.12);
+}
+
+.br-foot {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+
 .br-spawn {
+  flex: 1;
+  min-width: 0;
   font-size: 10.5px;
   line-height: 1.3;
   color: var(--text-faint);
@@ -1381,6 +1429,32 @@ button {
 }
 .q-bar .fill.t-d {
   background: linear-gradient(90deg, #9a3b3b, #ff8b8b);
+}
+
+.mv-box {
+  margin-top: 10px;
+  padding-top: 8px;
+  border-top: 1px solid var(--line-soft);
+}
+
+.mv-text {
+  font-weight: 700;
+}
+
+.q-bar .fill.mv-very_slow {
+  background: linear-gradient(90deg, #9a3b3b, #ff8b8b);
+}
+.q-bar .fill.mv-slow {
+  background: linear-gradient(90deg, #a1632f, #f0a868);
+}
+.q-bar .fill.mv-medium {
+  background: linear-gradient(90deg, #6b675e, #b9b5aa);
+}
+.q-bar .fill.mv-fast {
+  background: linear-gradient(90deg, #3f9a60, #8fe3a8);
+}
+.q-bar .fill.mv-very_fast {
+  background: linear-gradient(90deg, #c3923f, #f3d792);
 }
 
 .mods {

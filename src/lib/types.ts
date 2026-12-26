@@ -1,9 +1,12 @@
+export type MoveTier = 'very_slow' | 'slow' | 'medium' | 'fast' | 'very_fast';
+
 export type Beast = {
   slug: string;
   name: string;
   dmg: number;
   life: number;
   pct: number;
+  move: MoveTier;
 };
 
 export type SkillCat = 'companion' | 'herald' | 'meta' | 'minion' | 'buff';
