@@ -882,8 +882,6 @@ button {
 
 .chip-guide {
   flex: none;
-  height: 30px;
-  padding: 0 9px;
 }
 
 .list-meta {
@@ -1114,6 +1112,103 @@ button {
 }
 .s.mv-very_fast {
   background: rgba(243, 215, 146, 0.12);
+}
+
+/* filtros combinables del catálogo */
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+  margin-top: 6px;
+}
+
+.chip-filter {
+  height: 24px;
+  padding: 0 7px;
+  font-size: 11px;
+  gap: 4px;
+}
+
+.filters-sep {
+  width: 1px;
+  height: 16px;
+  margin: 0 1px;
+  background: var(--line-soft);
+}
+
+.chip-mv {
+  color: var(--text-dim);
+}
+
+.chip-mv::before {
+  content: '';
+  flex: none;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.chip-mv.mv-very_slow::before {
+  background: #ff8b8b;
+}
+.chip-mv.mv-slow::before {
+  background: #f0a868;
+}
+.chip-mv.mv-medium::before {
+  background: #b9b5aa;
+}
+.chip-mv.mv-fast::before {
+  background: #8fe3a8;
+}
+.chip-mv.mv-very_fast::before {
+  background: #f3d792;
+}
+
+.chip-mv.on {
+  border-color: var(--line);
+  background: rgba(255, 255, 255, 0.07);
+}
+
+.chip-mv.mv-very_slow.on {
+  color: #ff8b8b;
+  border-color: rgba(255, 139, 139, 0.55);
+  background: rgba(255, 139, 139, 0.13);
+}
+.chip-mv.mv-slow.on {
+  color: #f0a868;
+  border-color: rgba(240, 168, 104, 0.55);
+  background: rgba(240, 168, 104, 0.13);
+}
+.chip-mv.mv-medium.on {
+  color: #d6d2c6;
+  border-color: rgba(185, 181, 170, 0.55);
+  background: rgba(185, 181, 170, 0.13);
+}
+.chip-mv.mv-fast.on {
+  color: #8fe3a8;
+  border-color: rgba(143, 227, 168, 0.55);
+  background: rgba(143, 227, 168, 0.13);
+}
+.chip-mv.mv-very_fast.on {
+  color: #f3d792;
+  border-color: rgba(243, 215, 146, 0.55);
+  background: rgba(243, 215, 146, 0.13);
+}
+
+.chip-clear {
+  height: 24px;
+  padding: 0 8px;
+  border-style: dashed;
+  background: transparent;
+  color: var(--gold-bright);
+  font-size: 11px;
+}
+
+.chip-clear:hover {
+  border-color: rgba(216, 181, 108, 0.7);
+  background: rgba(216, 181, 108, 0.08);
 }
 
 .br-foot {

@@ -40,6 +40,7 @@ const MOVE_TAG: Record<MoveTier, string> = {
   very_fast: 'very_fast_movement',
 };
 const MOVE_RANK: Record<MoveTier, number> = { very_slow: 1, slow: 2, medium: 3, fast: 4, very_fast: 5 };
+const MOVE_TIERS: MoveTier[] = ['very_slow', 'slow', 'medium', 'fast', 'very_fast'];
 const moveTitle = (b: Beast) => `Velocidad de movimiento: ${MOVE_LABEL[b.move]} · tag ${MOVE_TAG[b.move]} (poe2db)`;
 
 const CORE_MODS = BEAST_MODS.filter((m) => m.weight >= CORE_MIN_WEIGHT);
@@ -130,6 +131,8 @@ export default function BeastsPanel({ state, setState }: Props) {
   const [query, setQuery] = useState('');
   const [sort, setSort] = useState<SortKey>('value');
   const [onlyGuide, setOnlyGuide] = useState(false);
+  const [onlyFits, setOnlyFits] = useState(false);
+  const [speeds, setSpeeds] = useState<MoveTier[]>([]);
   const [selected, setSelected] = useState(DEFAULT_SLUG);
   const [mods, setMods] = useState<string[]>([]);
   const [showAllMods, setShowAllMods] = useState(false);
@@ -140,13 +143,27 @@ export default function BeastsPanel({ state, setState }: Props) {
 
   const list = useMemo(() => {
     const q = query.trim().toLowerCase();
-    const filtered = BEASTS.filter(
-      (b) =>
-        (!q || b.name.toLowerCase().includes(q) || (ZONE_SEARCH.get(b.slug)?.includes(q) ?? false)) &&
-        (!onlyGuide || b.slug in GUIDE_PICKS),
-    );
+    const filtered = BEASTS.filter((b) => {
+      if (q && !b.name.toLowerCase().includes(q) && !(ZONE_SEARCH.get(b.slug)?.includes(q) ?? false)) return false;
+      if (onlyGuide && !(b.slug in GUIDE_PICKS)) return false;
+      if (onlyFits && reserve((max * b.pct) / 100, true, eff).effective > remaining + 0.049) return false;
+      if (speeds.length > 0 && !speeds.includes(b.move)) return false;
+      return true;
+    });
     return [...filtered].sort(COMPARE[sort]);
-  }, [query, sort, onlyGuide]);
+  }, [query, sort, onlyGuide, onlyFits, speeds, max, remaining, eff]);
+
+  const filterCount = (onlyGuide ? 1 : 0) + (onlyFits ? 1 : 0) + speeds.length;
+
+  function toggleSpeed(t: MoveTier) {
+    setSpeeds((prev) => (prev.includes(t) ? prev.filter((x) => x !== t) : [...prev, t]));
+  }
+
+  function clearFilters() {
+    setOnlyGuide(false);
+    setOnlyFits(false);
+    setSpeeds([]);
+  }
 
   const beast = BEASTS.find((b) => b.slug === selected) ?? BEASTS[0];
   const stats = statsVerdict(beast);
@@ -217,22 +234,60 @@ export default function BeastsPanel({ state, setState }: Props) {
                 </option>
               ))}
             </select>
+          </div>
+          <div className="filters" role="group" aria-label="Filtros de bestias">
             <button
               type="button"
-              className={'chip chip-guide' + (onlyGuide ? ' on' : '')}
+              className={'chip chip-filter chip-guide' + (onlyGuide ? ' on' : '')}
               aria-pressed={onlyGuide}
               onClick={() => setOnlyGuide((v) => !v)}
               title="Solo las bestias que recomienda la guía Companion Spirit Walker de Maxroll"
             >
               De la guía
             </button>
+            <button
+              type="button"
+              className={'chip chip-filter' + (onlyFits ? ' on' : '')}
+              aria-pressed={onlyFits}
+              onClick={() => setOnlyFits((v) => !v)}
+              title={`Solo bestias que caben con tu Spirit restante ahora mismo (${fmtSpirit(remaining)} sp)`}
+            >
+              Cabe en mi build
+            </button>
+            <span className="filters-sep" aria-hidden="true" />
+            {MOVE_TIERS.map((t) => {
+              const on = speeds.includes(t);
+              return (
+                <button
+                  key={t}
+                  type="button"
+                  className={`chip chip-filter chip-mv mv-${t}` + (on ? ' on' : '')}
+                  aria-pressed={on}
+                  onClick={() => toggleSpeed(t)}
+                  title={`Velocidad ${MOVE_LABEL[t]} (${MOVE_TAG[t]}). Puedes marcar varias a la vez.`}
+                >
+                  {MOVE_LABEL[t]}
+                </button>
+              );
+            })}
+            {filterCount > 0 && (
+              <button type="button" className="chip chip-clear" onClick={clearFilters} title="Quitar todos los filtros">
+                Limpiar ({filterCount})
+              </button>
+            )}
           </div>
           <p className="list-meta">
             {list.length === BEASTS.length ? `${BEASTS.length} bestias` : `${list.length} de ${BEASTS.length} bestias`} · coste calculado
             con tu pool de {fmtSpirit(max)} Spirit
           </p>
           <div className="beast-list" role="listbox" aria-label="Bestias domesticables">
-            {list.length === 0 && <p className="no-results">Ninguna bestia coincide con «{query.trim()}».</p>}
+            {list.length === 0 && (
+              <p className="no-results">
+                {query.trim()
+                  ? `Ninguna bestia coincide con «${query.trim()}»${filterCount > 0 ? ' y los filtros activos' : ''}.`
+                  : 'Ninguna bestia coincide con estos filtros.'}
+              </p>
+            )}
             {list.map((b) => {
               const st = statsVerdict(b);
               const c = reserve((max * b.pct) / 100, true, eff);
