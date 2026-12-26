@@ -5,7 +5,7 @@ Planificador de Spirit y evaluador de bestias domesticables (Tame Beast) para Pa
 ## Qué hace
 
 - **Calculadora de Spirit**: pool máximo (100 de campaña por defecto; el resto lo rellena la importación de PoB), reserva de cada bestia (`% del Spirit máximo`) y de skills, eficiencia de reserva (Idolatría, Easy Going, Trusted Kinship, incrementos a companions y a otras skills), límite de companions (1 por defecto; 2 con Trusted Kinship o Yriel's Fostering; ilimitado con Sylvan's Effigy) y estado de presupuesto (restante o te pasas por).
-- **Evaluador de bestias**: 262 bestias con Damage% y Life% (poe2db 1.0), velocidad de movimiento (tags del monstruo en poe2db: `very_slow_movement` … `very_fast_movement`), ratio de stats por cada 1% de Spirit, coste real con tu build, mods que conserva el monstruo (hasta 4) y veredicto combinado sobre 10. Filtros combinables a la vez (De la guía, Cabe en mi build y velocidad de movimiento, con varias velocidades a la vez) más búsqueda por nombre o zona. Cada bestia muestra **dónde aparece** (zona de campaña con acto y nivel, pisos de prueba, mapas y jefes).
+- **Evaluador de bestias**: 262 bestias con Damage% y Life% (poe2db 1.0), velocidad de movimiento (tags del monstruo en poe2db: `very_slow_movement` … `very_fast_movement`), ratio de stats por cada 1% de Spirit, coste real con tu build, mods que conserva el monstruo (hasta 4) y veredicto combinado sobre 10. Filtros combinables a la vez (De la guía, Cabe en mi build, Domesticables y velocidad de movimiento, con varias velocidades a la vez) más búsqueda por nombre o zona. **Domesticables** deja solo las bestias que se pueden domesticar con Tame Beast (248 de 262: variante con categoría Beast que no es un compañero invocado); las 14 restantes (Rhoa Companion, Wolf Companion, Azmerian Wolf, Count Geonor…) llevan la marca «No domesticable» y se explican en su detalle. Cada bestia muestra **dónde aparece** (zona de campaña con acto y nivel, pisos de prueba, mapas y jefes).
 - **Equipo actual**: al importar un build de Path of Building 2 se carga el equipo equipado (armas, armadura, joyas, runas e ídolos, Spirit de cada objeto, corruptos y mods) en un panel bajo la calculadora. Se guarda en `localStorage` junto al resto del estado.
 - Persistencia en `localStorage`. Toda la lógica de cálculo (`src/lib/`) es TypeScript puro, reutilizable para una futura overlay con OCR.
 
@@ -47,6 +47,7 @@ cd ~/poe-companion/deploy && docker compose up -d --build   # instalar/actualiza
 ## Datos
 
 - Stats de bestias y costes de skills: [poe2db](https://poe2db.tw/) (parche 1.0).
+- Domesticables (`tame` en `src/data/beasts.json`): variante del monstruo en poe2db con el tag `beast` y sin `IsSummoned` (compañeros invocados con skills o tótems). 248 de 262; quedan fuera los 12 invocados y las 2 variantes sin categoría Beast (Count Geonor humano y Skeleton Spriggan).
 - Zonas de aparición (`src/data/beastSpawns.json`): tablas de área y jefes de poe2db (actos, interludio y waystones), campo Area de cada monstruo y `spawnLocation` de Path of Building 2 (`Spectres.lua`). 175 de 262 bestias tienen zona; el resto son compañeros invocados, jefes de liga o mobs de mapa aleatorio sin zona fija.
 - Prioridades de mods y bestias de ejemplo: guía Companion Spirit Walker de Maxroll.
 - Iconos oficiales de skills y de Tame Beast en `public/icons/`.

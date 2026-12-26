@@ -16,7 +16,7 @@ import {
 } from '../lib/scoring';
 import type { ModGroup } from '../lib/scoring';
 import { fmtSpirit, reserve, totals, uid } from '../lib/spirit';
-import type { Beast, BeastRow, BeastSpawn, BuildState, MoveTier, SpawnZone } from '../lib/types';
+import type { Beast, BeastRow, BeastSpawn, BuildState, MoveTier, SpawnZone, TameStatus } from '../lib/types';
 
 const BEASTS = beastsJson as Beast[];
 const SPAWNS = beastSpawnsJson as Record<string, BeastSpawn>;
@@ -42,6 +42,16 @@ const MOVE_TAG: Record<MoveTier, string> = {
 const MOVE_RANK: Record<MoveTier, number> = { very_slow: 1, slow: 2, medium: 3, fast: 4, very_fast: 5 };
 const MOVE_TIERS: MoveTier[] = ['very_slow', 'slow', 'medium', 'fast', 'very_fast'];
 const moveTitle = (b: Beast) => `Velocidad de movimiento: ${MOVE_LABEL[b.move]} · tag ${MOVE_TAG[b.move]} (poe2db)`;
+
+const TAME_SHORT: Record<Exclude<TameStatus, 'yes'>, string> = {
+  summoned: 'No domesticable: compañero invocado con una skill o tótem (variante IsSummoned en poe2db), no hay bestia salvaje que domesticar',
+  non_beast: 'No domesticable: su variante no tiene la categoría Beast (tag beast en poe2db), así que Tame Beast no puede apuntarle',
+};
+const TAME_LONG: Record<Exclude<TameStatus, 'yes'>, string> = {
+  summoned: 'Es un compañero que se invoca con una skill o tótem; no hay versión salvaje a la que lanzar Tame Beast.',
+  non_beast: 'Su variante no tiene la categoría Beast, y Tame Beast solo puede apuntar a monstruos con esa categoría.',
+};
+const TAMEABLE_COUNT = BEASTS.filter((b) => b.tame === 'yes').length;
 
 const CORE_MODS = BEAST_MODS.filter((m) => m.weight >= CORE_MIN_WEIGHT);
 const EXTRA_MODS = BEAST_MODS.filter((m) => m.weight < CORE_MIN_WEIGHT);
@@ -131,6 +141,7 @@ export default function BeastsPanel({ state, setState }: Props) {
   const [query, setQuery] = useState('');
   const [sort, setSort] = useState<SortKey>('value');
   const [onlyGuide, setOnlyGuide] = useState(false);
+  const [onlyTame, setOnlyTame] = useState(false);
   const [onlyFits, setOnlyFits] = useState(false);
   const [speeds, setSpeeds] = useState<MoveTier[]>([]);
   const [selected, setSelected] = useState(DEFAULT_SLUG);
@@ -146,14 +157,15 @@ export default function BeastsPanel({ state, setState }: Props) {
     const filtered = BEASTS.filter((b) => {
       if (q && !b.name.toLowerCase().includes(q) && !(ZONE_SEARCH.get(b.slug)?.includes(q) ?? false)) return false;
       if (onlyGuide && !(b.slug in GUIDE_PICKS)) return false;
+      if (onlyTame && b.tame !== 'yes') return false;
       if (onlyFits && reserve((max * b.pct) / 100, true, eff).effective > remaining + 0.049) return false;
       if (speeds.length > 0 && !speeds.includes(b.move)) return false;
       return true;
     });
     return [...filtered].sort(COMPARE[sort]);
-  }, [query, sort, onlyGuide, onlyFits, speeds, max, remaining, eff]);
+  }, [query, sort, onlyGuide, onlyTame, onlyFits, speeds, max, remaining, eff]);
 
-  const filterCount = (onlyGuide ? 1 : 0) + (onlyFits ? 1 : 0) + speeds.length;
+  const filterCount = (onlyGuide ? 1 : 0) + (onlyTame ? 1 : 0) + (onlyFits ? 1 : 0) + speeds.length;
 
   function toggleSpeed(t: MoveTier) {
     setSpeeds((prev) => (prev.includes(t) ? prev.filter((x) => x !== t) : [...prev, t]));
@@ -161,6 +173,7 @@ export default function BeastsPanel({ state, setState }: Props) {
 
   function clearFilters() {
     setOnlyGuide(false);
+    setOnlyTame(false);
     setOnlyFits(false);
     setSpeeds([]);
   }
@@ -254,6 +267,15 @@ export default function BeastsPanel({ state, setState }: Props) {
             >
               Cabe en mi build
             </button>
+            <button
+              type="button"
+              className={'chip chip-filter' + (onlyTame ? ' on' : '')}
+              aria-pressed={onlyTame}
+              onClick={() => setOnlyTame((v) => !v)}
+              title={`Solo bestias que se pueden domesticar con Tame Beast (${TAMEABLE_COUNT} de ${BEASTS.length}): variante con categoría Beast que no es un compañero invocado`}
+            >
+              Domesticables
+            </button>
             <span className="filters-sep" aria-hidden="true" />
             {MOVE_TIERS.map((t) => {
               const on = speeds.includes(t);
@@ -306,6 +328,11 @@ export default function BeastsPanel({ state, setState }: Props) {
                   >
                     <span className="br-top">
                       <span className="br-name">{b.name}</span>
+                      {b.tame !== 'yes' && (
+                        <span className="tag notame" title={TAME_SHORT[b.tame]}>
+                          No domesticable
+                        </span>
+                      )}
                       {pinned && (
                         <span className="tag guide" title={GUIDE_PICKS[b.slug]}>
                           Guía
@@ -407,6 +434,12 @@ export default function BeastsPanel({ state, setState }: Props) {
               {inBuild ? 'Añadida' : 'Añadir al build'}
             </button>
           </div>
+
+          {beast.tame !== 'yes' && (
+            <p className="notame-box">
+              <b>No domesticable con Tame Beast.</b> {TAME_LONG[beast.tame]}
+            </p>
+          )}
 
           <div className="spawn-box" aria-label="Dónde aparece">
             <div className="spawn-head">
@@ -546,11 +579,12 @@ export default function BeastsPanel({ state, setState }: Props) {
 
       <p className="foot-note">
         Stats: Damage% y Life% del monstruo según poe2db (1.0) · velocidad de movimiento: tags del monstruo en poe2db (very_slow_movement,
-        slow_movement, medium_movement, fast_movement, very_fast_movement; si tiene varios se usa el más alto) · reserva: % de tu Spirit máximo ·
-        pesos de mods: guía Companion Spirit Walker de Maxroll (Haste &gt; Physical Damage &gt; Energy Shield &gt; Heals Allies &gt; Hinder;
-        extras: shocks, breaks armour, stuns, chaos/lightning, crits). Los mods son los que un monstruo raro puede conservar al domesticarlo con
-        Tame Beast. Zonas: tablas de área y jefes de poe2db, campo Area de cada monstruo y spawnLocation de PoB2 (Spectres.lua); «sin zona fija»
-        = compañeros invocados o mobs de liga/mapa aleatorio.
+        slow_movement, medium_movement, fast_movement, very_fast_movement; si tiene varios se usa el más alto) · domesticables: variante con
+        categoría Beast (tag beast) que no es un compañero invocado (sin IsSummoned), {TAMEABLE_COUNT} de {BEASTS.length} · reserva: % de tu
+        Spirit máximo · pesos de mods: guía Companion Spirit Walker de Maxroll (Haste &gt; Physical Damage &gt; Energy Shield &gt; Heals Allies
+        &gt; Hinder; extras: shocks, breaks armour, stuns, chaos/lightning, crits). Los mods son los que un monstruo raro puede conservar al
+        domesticarlo con Tame Beast. Zonas: tablas de área y jefes de poe2db, campo Area de cada monstruo y spawnLocation de PoB2
+        (Spectres.lua); «sin zona fija» = compañeros invocados o mobs de liga/mapa aleatorio.
       </p>
     </section>
   );

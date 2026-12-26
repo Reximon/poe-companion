@@ -1016,6 +1016,12 @@ button {
   color: var(--spirit);
 }
 
+.tag.notame {
+  border-color: rgba(255, 139, 139, 0.4);
+  background: rgba(255, 139, 139, 0.1);
+  color: #ff9d9d;
+}
+
 .br-stats {
   display: flex;
   align-items: center;
@@ -1396,6 +1402,20 @@ button {
   margin-top: 10px;
   padding-top: 9px;
   border-top: 1px solid var(--line-soft);
+}
+
+.notame-box {
+  margin: 9px 0 0;
+  padding: 6px 9px;
+  border: 1px solid rgba(255, 139, 139, 0.35);
+  background: rgba(255, 139, 139, 0.08);
+  color: #ffb3b3;
+  font-size: 12px;
+  line-height: 1.35;
+}
+
+.notame-box b {
+  color: #ff9d9d;
 }
 
 .spawn-head {
